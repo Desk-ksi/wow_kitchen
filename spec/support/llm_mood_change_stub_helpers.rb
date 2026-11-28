@@ -1,5 +1,4 @@
 module LlmMoodChangeStub
-  
   def llm_mood_change_stub
     # 他のシステムテストがテストできるように、全体はspec/rails_helper.rb WebMock.allow_net_connect!で許可している
     # スタブを正確に使うと、WebMockはAPIにリクエストを送らず、スタブを実行する
@@ -14,7 +13,7 @@ module LlmMoodChangeStub
               body: { "content": [
                 # このLLMへのリクエストは文字列を返す。ただLLMにJSONで返すように指示しているため、以下のような出力になる（コンソールで確認）
                 "text": "{ \"bad\": \"false_message\", \"query\": \"barbecue\", \"cuisine\": \"American\", \"type\": \"main course\" }",
-                "type": "text",
+                "type": "text"
               ] }.to_json
               # https://github.com/bblimke/webmock/issues/449
               # .to_jsonを付けずにテストを実行したら、ハッシュはレスポンスで返せないとエラーになった
@@ -22,4 +21,3 @@ module LlmMoodChangeStub
             )
   end
 end
-
