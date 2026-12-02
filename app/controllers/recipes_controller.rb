@@ -1,5 +1,4 @@
 class RecipesController < ApplicationController
-
   def index
     spoonacular_api_params = session[:result]
     session[:result] = nil

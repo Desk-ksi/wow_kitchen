@@ -1,5 +1,4 @@
 class SpoonacularApi
-
   def spoonacular_api_get(spoonacular_api_params)
     # 画像・調理時間・人数・元サイトの情報を取得
     # 以下のパラメーターの追加は、必ず必要なため機械的に入れる
@@ -14,7 +13,7 @@ class SpoonacularApi
       url: "https://api.spoonacular.com",
       params: spoonacular_api_params,
       # https://spoonacular.com/food-api/docs#Authentication
-      headers: { 'Content-Type': 'application/json', "x-api-key": "#{Rails.application.credentials.dig(:spoonacular, :api_key)}" }
+      headers: { 'Content-Type': "application/json", "x-api-key": "#{Rails.application.credentials.dig(:spoonacular, :api_key)}" }
     )
     response_json = spoonacular.get("/recipes/complexSearch")
     # jsonをハッシュに変換するメソッド。JSON.parse()
