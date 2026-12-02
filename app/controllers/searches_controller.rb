@@ -8,7 +8,6 @@ class SearchesController < ApplicationController
     session[:result] = instance.mood_change(mood)
     # ちゃんとLLMが出力しているかの確認をするためにログにセッションを出力する
     Rails.logger.info(session[:result])
-    # 仮のリダイレクトパス
-    redirect_to root_path
+    redirect_to controller: :recipes, action: :index
   end
 end
