@@ -17,7 +17,10 @@ class LlmTranslate
   TEXT
 
   def llm_translate(spoonacular_api_result)
+    # SpoonacularAPIの出力の中で、必要なデータだけを取り出すためのメソッドを呼び出す
     recipes_list = recipe_use_list(spoonacular_api_result)
+    # 必要なデータの中で翻訳が必要なデータを取り出す
+    recipes_list_translate = recipe_list_translate(recipes_list)
   end
 
   private
@@ -50,5 +53,30 @@ class LlmTranslate
     end
     # レシピ1件ごとに必要なkeyだけを取り出したハッシュの配列(result_use)を返す
     return result_use
+  end
+
+  def recipe_list_translate(recipes_list)
+    # 必要なデータの中で、翻訳が必要なデータだけを取り出すためのリストを作成
+    use_list_translate = ["title", "extendedIngredients", "summary", "cuisines", 
+      "dishTypes", "analyzedInstructions"]
+
+    # recipes_listの中は、最大3件のハッシュが入った配列。recipes_list[0], [1], [2]。各配列に必要なデータだけがハッシュで入っている
+    # 最終的に、レシピ1件ごとに必要なデータの中で翻訳が必要なデータだけを取り出したハッシュが、result_use_translate[0], [1], [2]に入る
+    result_use_translate = []
+    # レシピを1件ずつ順番に取り出す
+    recipes_list.each do |result|
+      # 取り出したレシピ1件から、翻訳が必要なkeyのデータを入れるハッシュを作る
+      result_use_hash_translate = Hash.new()
+      # レシピ1件の中のkeyが翻訳が必要なkeyかどうかを確認し、翻訳が必要なkeyのデータだけをresult_use_hash_translateに入れる
+      result.each do |key,value|
+        if use_list_translate.include?(key)
+          result_use_hash_translate.store(key, value)
+        end
+      end
+      # 翻訳が必要なkeyだけを取り出したresult_use_hash_translateを配列に入れる
+      result_use_translate.push(result_use_hash_translate)
+    end
+    # レシピ1件ごとに翻訳が必要なkeyだけを取り出したハッシュの配列(result_use_translate)を返す
+    return result_use_translate
   end
 end
