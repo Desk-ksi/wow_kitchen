@@ -19,8 +19,6 @@ class LlmTranslate
   def llm_translate(spoonacular_api_result)
     # SpoonacularAPIの出力の中で、必要なデータだけを取り出すためのメソッドを呼び出す
     recipes_list = recipe_use_list(spoonacular_api_result)
-    # 必要なデータの中で翻訳が必要なデータを取り出す
-    recipes_list_translate = recipe_list_translate(recipes_list)
   end
 
   private
@@ -33,50 +31,54 @@ class LlmTranslate
       "sourceName", "sourceUrl", "title", "extendedIngredients", "summary", "cuisines", 
       "dishTypes", "analyzedInstructions"]
 
-    # SpoonacularAPIの出力の中で必要なデータは、"results"というkeyの値(レシピの配列)に入っている
-    # つまりspoonacular_api_result["results"]で取り出せる
-    # レシピは最大3件(1件や2件のこともある)で、spoonacular_api_result["results"][0], [1], [2]のように取り出せる
-    # レシピ1件ごとに、さらに必要なデータがハッシュで入っているので、必要なkeyのデータだけを取り出す
-    result_use = [] # 最終的に、レシピ1件ごとに必要なデータだけを取り出したハッシュが、result_use[0], [1], [2]に入る
-    # レシピを1件ずつ順番に取り出す
-    spoonacular_api_result["results"].each do |result|
-      # 取り出したレシピ1件から、必要なkeyのデータを入れるハッシュを作る
-      result_use_hash = Hash.new()
-      # レシピ1件の中のkeyが必要なkeyかどうかを確認し、必要なkeyのデータだけをresult_use_hashに入れる
-      result.each do |key,value|
-        if use_list.include?(key)
-          result_use_hash.store(key, value)
-        end
-      end
-      # 必要なkeyだけを取り出したresult_use_hashを配列に入れる
-      result_use.push(result_use_hash)
-    end
-    # レシピ1件ごとに必要なkeyだけを取り出したハッシュの配列(result_use)を返す
-    return result_use
-  end
+    use_list_extendedIngredients = ["image", "name", "original"]
+    use_list_analyzedInstructions = ["name", "steps"]
+    use_list_analyzedInstructions_steps = ["step", "ingredients", "number"]
+    use_list_analyzedInstructions_steps_ingredients = ["name", "image"]
 
-  def recipe_list_translate(recipes_list)
-    # 必要なデータの中で、翻訳が必要なデータだけを取り出すためのリストを作成
-    use_list_translate = ["title", "extendedIngredients", "summary", "cuisines", 
-      "dishTypes", "analyzedInstructions"]
-
-    # recipes_listの中は、最大3件のハッシュが入った配列。recipes_list[0], [1], [2]。各配列に必要なデータだけがハッシュで入っている
-    # 最終的に、レシピ1件ごとに必要なデータの中で翻訳が必要なデータだけを取り出したハッシュが、result_use_translate[0], [1], [2]に入る
-    result_use_translate = []
-    # レシピを1件ずつ順番に取り出す
-    recipes_list.each do |result|
-      # 取り出したレシピ1件から、翻訳が必要なkeyのデータを入れるハッシュを作る
-      result_use_hash_translate = Hash.new()
-      # レシピ1件の中のkeyが翻訳が必要なkeyかどうかを確認し、翻訳が必要なkeyのデータだけをresult_use_hash_translateに入れる
-      result.each do |key,value|
-        if use_list_translate.include?(key)
-          result_use_hash_translate.store(key, value)
-        end
+    # SpoonacularAPIの出力の中で、配列resultsをそれぞれ取り出して、その中から必要なハッシュを取り出していく
+    # mapの処理はまず右辺を完全に終えてから、最後に左辺に代入される。最初のmapの処理が終わるのは、これより下全ての処理が終わったとき
+    use_result = spoonacular_api_result["results"].map do |result|
+      # 配列resultsの中のハッシュがresult。resultの中から必要なハッシュだけを抽出したrecipeを作成する
+      # 今後このrecipeの中の配列を変更していく必要があるため変数に入れておく
+      recipe = result.slice(*use_list)
+      # 必要なハッシュのみになったrecipeの配列extendedIngredientsの中から必要なハッシュを取り出していく
+      # ["extendedIngredients"]のmapはここで終わる。右辺の処理で、必要なハッシュを取り出して、recipeの中の["extendedIngredients"]を更新する（元データのresultの材料は変わらない）。
+      recipe["extendedIngredients"] = recipe["extendedIngredients"].map do |extendedIngredients|
+        extendedIngredients.slice(*use_list_extendedIngredients)
       end
-      # 翻訳が必要なkeyだけを取り出したresult_use_hash_translateを配列に入れる
-      result_use_translate.push(result_use_hash_translate)
+      # 必要なハッシュのみになったrecipeの配列analyzedInstructionsの中から必要なハッシュを取り出していく
+      recipe["analyzedInstructions"] = recipe["analyzedInstructions"].map do |analyzedInstructions|
+        # analyzedInstructionsのmapの処理はまだ終わっていない。ということは、まだrecipe["analyzedInstructions"]は更新されていない
+        # でもこのあとに、analyzedInstructionsの中の配列stepsから必要なハッシュを取り出す必要があるため、変数に入れておき、またmapを使えるようにする
+        recipe_analyzedInstructions = analyzedInstructions.slice(*use_list_analyzedInstructions)
+        recipe_analyzedInstructions["steps"] = analyzedInstructions["steps"].map do |steps|
+          # 配列stepのmapの処理はまだ終わっていない。ということは、まだrecipe_analyzedInstructions["steps"]は更新されていない
+          # でもこのあとに、stepsの中の配列ingredientsから必要なハッシュを取り出す必要があるため、変数に入れておき、またmapを使えるようにする
+          recipe_analyzedInstructions_steps = steps.slice(*use_list_analyzedInstructions_steps)
+          recipe_analyzedInstructions_steps["ingredients"] = steps["ingredients"].map do |ingredients|
+            ingredients.slice(*use_list_analyzedInstructions_steps_ingredients)
+          end
+          # ここまできてmapの処理が終わる
+          # 配列ingredientsの中から、必要なハッシュを取り出す処理が終わり、左辺に代入される
+          # ここでrecipe_analyzedInstructions_steps["ingredients"]の値が更新される
+          # 配列recipe_analyzedInstructionsのすべての配列のループが終わると、recipe_analyzedInstructions["steps"]には必要なキーだけにした手順の配列が入る
+          # その後配列recipe["analyzedInstructions"]の処理も終わり、recipe["analyzedInstructions"]は必要なハッシュのみに更新された状態になる
+          # ここまでの処理で配列recipeの中の、recipe["extendedIngredients"]、recipe["analyzedInstructions"]が更新される
+          # 最後にspoonacular_api_result["results"]のmap処理が終わり、左辺のuse_resultに代入されて、本当に必要なデータはuse_resultになる
+          # mapは元のデータを変更せず新しい配列を返すため、spoonacular_api_result["results"]は変わらず残っている
+
+          # ここで変数を返すのは、mapは最後の値を返すから。ここで変数を返さないと、戻り値は最後に代入されたrecipe_analyzedInstructions_steps["ingredients"]のみになる
+          # でも必要な情報はstepの配列の中から必要なハッシュに絞って、そのstepの["ingredients"]を更新した、recipe_analyzedInstructions_steps
+          # だからここでrecipe_analyzedInstructions_stepsを返すことで、stepを1つずつ処理した結果が、1回ごとにmapの戻り値の配列の要素になる（1回目は[0]、2回目は[1]…）
+          # stepすべての処理が終わると、更新済みのstepが並んだ配列ができて、それが左辺のrecipe_analyzedInstructions["steps"]に入る
+          # これでrecipe_analyzedInstructions["steps"]が、必要なハッシュに絞って["ingredients"]も更新した、stepの配列に更新される
+          recipe_analyzedInstructions_steps
+        end
+        recipe_analyzedInstructions
+      end
+      recipe
     end
-    # レシピ1件ごとに翻訳が必要なkeyだけを取り出したハッシュの配列(result_use_translate)を返す
-    return result_use_translate
+    return use_result
   end
 end
