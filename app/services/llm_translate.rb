@@ -65,23 +65,22 @@ class LlmTranslate
     end
     Rails.logger.info(@json_use_result)
     use_result_translate = JSON.parse(@json_use_result)
-    return use_result_translate
+    use_result_translate
   end
 
   private
 
   def recipe_use_list(spoonacular_api_result)
-
     # SpoonacularAPIの出力の中で、必要なkeyだけを取り出すためのリストを作成
-    use_list = ["id", "image", "readyInMinutes", "servings", "preparationMinutes",
-      "cookingMinutes", "aggregateLikes", "spoonacularScore", "creditsText", "license", 
-      "sourceName", "sourceUrl", "title", "extendedIngredients", "summary", "cuisines", 
-      "dishTypes", "analyzedInstructions"]
+    use_list = [ "id", "image", "readyInMinutes", "servings", "preparationMinutes",
+      "cookingMinutes", "aggregateLikes", "spoonacularScore", "creditsText", "license",
+      "sourceName", "sourceUrl", "title", "extendedIngredients", "summary", "cuisines",
+      "dishTypes", "analyzedInstructions" ]
 
-    use_list_extendedIngredients = ["image", "name", "original"]
-    use_list_analyzedInstructions = ["name", "steps"]
-    use_list_analyzedInstructions_steps = ["step", "ingredients", "number"]
-    use_list_analyzedInstructions_steps_ingredients = ["name", "image"]
+    use_list_extendedIngredients = [ "image", "name", "original" ]
+    use_list_analyzedInstructions = [ "name", "steps" ]
+    use_list_analyzedInstructions_steps = [ "step", "ingredients", "number" ]
+    use_list_analyzedInstructions_steps_ingredients = [ "name", "image" ]
 
     # SpoonacularAPIの出力の中で、配列resultsをそれぞれ取り出して、その中から必要なハッシュを取り出していく
     # mapの処理はまず右辺を完全に終えてから、最後に左辺に代入される。最初のmapの処理が終わるのは、これより下全ての処理が終わったとき
@@ -126,6 +125,6 @@ class LlmTranslate
       end
       recipe
     end
-    return use_result
+    use_result
   end
 end
