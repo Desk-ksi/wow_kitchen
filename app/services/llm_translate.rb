@@ -18,7 +18,37 @@ class LlmTranslate
 
   def llm_translate(spoonacular_api_result)
     # SpoonacularAPIの出力の中で、必要なデータだけを取り出すためのメソッドを呼び出す
-    recipes_list = recipe_use_list(spoonacular_api_result)
+    use_result = recipe_use_list(spoonacular_api_result)
+    # LLMのcontentには文字列しか渡せないため、JSONに変換する
+    use_result = use_result.to_json
+
+    # ここからLLMの処理
+    # credentialsからAPIキーを取得
+    llm_api_key = Rails.application.credentials.dig(:llm, :claude_api_key)
+    # claudeを呼び出す準備をして、変数に入れておく
+    client = Anthropic::Client.new(api_key: llm_api_key)
+
+    # こっからが実際の呼び出し
+    response = client.messages.create(
+      # ここで使用するクロードのモデル
+      model: "claude-sonnet-5-5",
+      # 最大出力トークン
+      max_tokens: 10000,
+      # LLMの前提条件（上で書いているヒアドキュメントをプロンプトとしている）
+      system: PROMPT,
+      # ユーザーからの入力
+      messages: [ { role: "user", content: use_result } ]
+    )
+    # レスポンスは配列で出てくるため、配列を一つずつ取り出し、変数に入れている
+    response.content.each do |block|
+      # is_a?(Anthropic::Models::TextBlock) このクラスの出力だったら、block.textを@json_resultに入れる
+      # is_a?(クラス) は、「そのオブジェクトがそのクラスのものか」をtrue か false で返すメソッド
+      # @をつけているのは、このブロックが終わったあともこの変数を使うため
+      @json_use_result = block.text if block.is_a?(Anthropic::Models::TextBlock)
+    end
+    Rails.logger.info(@json_use_result)
+    use_result_translate = JSON.parse(@json_use_result)
+    return use_result_translate
   end
 
   private

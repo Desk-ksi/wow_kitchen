@@ -12,11 +12,11 @@ class RecipesController < ApplicationController
     Rails.logger.info(@spoonacular_api_result.keys)
     Rails.logger.info(@spoonacular_api_result["results"]&.map { |recipe| recipe["title"] })
     Rails.logger.info(@search_summary_ja)
+    Rails.logger.info(@spoonacular_api_result)
 
     # SpoonacularAPIの出力の中で、必要なkeyだけを取り出すためのメソッドを呼び出す(最終的には翻訳したデータを取り出す)
     instance_translate = LlmTranslate.new()
-    @result_use = instance_translate.llm_translate(@spoonacular_api_result)
-    Rails.logger.info(@result_use[0].keys)
-    Rails.logger.info(@result_use[1].keys)
+    @use_result = instance_translate.llm_translate(@spoonacular_api_result)
+    Rails.logger.info(@use_result)
   end
 end
