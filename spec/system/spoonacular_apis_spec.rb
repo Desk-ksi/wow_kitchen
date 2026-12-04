@@ -13,8 +13,8 @@ RSpec.describe "SpoonacularApis", type: :system do
         find("#mood").set("豪快アメリカンなバーベキュー料理")
         click_on "検索！"
         expect(page).to have_current_path(root_path)
-        expect(page).to have_content("アメリカンなバーベキュー料理で検索しましたが、レシピが見つかりませんでした") 
+        expect(page).to have_content("アメリカンなバーベキュー料理で検索しましたが、レシピが見つかりませんでした")
       end
     end
-  end  
+  end
 end
