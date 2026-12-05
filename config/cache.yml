@@ -6,6 +6,10 @@ default: &default
     namespace: <%= Rails.env %>
 
 development:
+  # デフォルトではmemory_storeにキャッシュは保存されることになっているため、そもそもcache.ymlは使われていない
+  # ただ、開発環境もsolid cacheを使うことにしたため、database.ymlにcacheの設定を書いている
+  # ということは、キャッシュはこれ（database.ymlに書いているもの）を使うよと教えないといけない
+  database: cache
   <<: *default
 
 test:
