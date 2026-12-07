@@ -25,4 +25,29 @@ class SpoonacularApiCacheStub
             )
   end
 
+  def llm_translate_cache_stub
+    # SpoonacularApiの出力を翻訳して返すスタブを作成
+    WebMock.stub_request(:post, "https://api.anthropic.com/v1/messages")
+            .to_return_json(status: 200,
+            body: { "content": [
+              "text": ["{ \"id\": \"663177\", \"title\": \"ムール貝のタイ風蒸し\"},{ \"id\": \"663113\", \"title\": \"タイ風グリーンマンゴーサラダ\"},{ \"id\": \"645474\", \"title\": \"ヤム・マムアン\"}"],
+              "type": "text"
+            ] }.to_json
+            )
+  end
+
+  def spoonacular_api_id_cache_stub
+    # getリクエストにqueryを追加して、追加するqueryは部分一致してたらリクエストがいくようになっている（hash_including）
+    WebMock.stub_request(:get, "https://api.spoonacular.com/recipes/informationBulk").with(query: hash_including({ "ids" => "663177,663113,645474" }))
+            # リクエストに対する偽のSpoonacularのレスポンス。レスポンスの基本形を公式で見て、必要なところをレスポンスとして指定する
+            # レシピがなかった時の出力  {"results" => [], "offset" => 0, "number" => 3, "totalResults" => 0}
+            .to_return(status: 200,
+              body: { "results": [{"id": 663177, "title": "Thai-Style Mussels"}, {"id": 663113, "title": "Thai Green Mango Salad"}, {"id": 645474, "title": "Green Mango Salad - Thai Side Dish"}], "offset": 0, "number": 3, "totalResults": 13
+             }.to_json
+              # https://github.com/bblimke/webmock/issues/449
+              # .to_jsonを付けずにテストを実行したら、ハッシュはレスポンスで返せないとエラーになった
+              # .to_jsonか.to_xmlしなさいとあったため、.to_jsonでJSON形式の文字列変換する
+            )
+  end
+
 end
