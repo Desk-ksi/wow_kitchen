@@ -20,6 +20,7 @@ class SpoonacularApiId
     # response_json.bodyはJsonの文字列で出力される。形はJsonだが、配列として書いてあるものをJsonにしている
     # これを配列に戻してあげないと、レシピデータが一つずつ取得できないから、JSON.parseで配列に直す
     response["results"] = JSON.parse(response_json.body)
-    return response
+    # 戻り値は最後の値になるため、ここでresponseを最後に呼ぶ
+    response
   end
 end

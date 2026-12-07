@@ -24,14 +24,14 @@ class RecipesController < ApplicationController
           Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
         end
       end
-      Rails.logger.info(@use_result.map { |result| result["title"]})
+      Rails.logger.info(@use_result.map { |result| result["title"] })
 
     # セッションが残っていないパターン（トップページのmoodから検索する場合）
     else
       # ブックマークなどでrecipes#indexに突然訪れたユーザー対策。どのsessionも持っていない＝検索もしていない。前の検索から長い時間経っている
       if session[:result].blank?
         redirect_to root_path, danger: "検索を行なってください"
-        
+
       else
         spoonacular_api_params = session[:result]
         session[:result] = nil
@@ -52,7 +52,7 @@ class RecipesController < ApplicationController
           @use_result = instance_translate.llm_translate(@spoonacular_api_result)
 
           # キャッシュのkeyにするためのレシピのIDを取得し、セッションに保存する
-          session[:use_result_id] = @use_result.map { |result| result["id"]}
+          session[:use_result_id] = @use_result.map { |result| result["id"] }
 
           # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
           session[:use_result_id].each_with_index do |id, index|
