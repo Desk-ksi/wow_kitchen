@@ -4,8 +4,14 @@ default: &default
     # max_age: <%= 60.days.to_i %>
     max_size: <%= 256.megabytes %>
     namespace: <%= Rails.env %>
+    # キャッシュの保存期間は最大で1時間と定義
+    max_age: <%= 1.hour.to_i %>
 
 development:
+  # デフォルトではmemory_storeにキャッシュは保存されることになっているため、そもそもcache.ymlは使われていない
+  # ただ、開発環境もsolid cacheを使うことにしたため、database.ymlにcacheの設定を書いている
+  # ということは、キャッシュはこれ（database.ymlに書いているもの）を使うよと教えないといけない
+  database: cache
   <<: *default
 
 test:
