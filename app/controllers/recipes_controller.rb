@@ -3,24 +3,28 @@ class RecipesController < ApplicationController
     # キャッシュにデータがあればそこから取得->session[:use_result_id]があればそこからSpoonacularAPIを呼んで取得->spoonacular_api_paramsを使ってSpoonacularAPIから取得
 
     # キャッシュにレシピデータがあれば、キャッシュからデータを取得する
+    # Rails.cache.readでキャッシュ内になかったとしても、エラーは返ってこない。キャッシュになければnilが返ってくる
     if session[:use_result_id]
-      session[:use_result_id].each do |id|
-        @use_result_cache = Rails.cache.fetch(id, expires_in: 1.hour) do
-          # ここから下はキャッシュには残っていない（1時間以上経過）だけど、sessionにレシピIDは残っているパターン
-          # セッションに残っているIDをもとにレシピデータを取得
-          instance = SpoonacularApiId.new()
-          @spoonacular_api_result = instance.spoonacular_api_get(session[:use_result_id])
+      @use_result = session[:use_result_id].map { |id| Rails.cache.read(id) }
 
-          # 取得したデータを必要なものだけにして、日本語に翻訳
-          instance_translate = LlmTranslate.new()
-          @use_result = instance_translate.llm_translate(@spoonacular_api_result)
+      # 他の人がキャッシュに保存しているかもしれないから、最大3つのレシピIDのキャッシュが全てあるか確認
+      # なければレシピIDからspoonacularAPIを呼び出し、レシピを取得して、最後にキャッシュに書き込んでおく
+      if @use_result.include?(nil)
+        # ここから下はキャッシュには残っていない（1時間以上経過）だけど、sessionにレシピIDは残っているパターン
+        # セッションに残っているIDをもとにレシピデータを取得
+        instance = SpoonacularApiId.new()
+        @spoonacular_api_result = instance.spoonacular_api_get(session[:use_result_id])
 
-          # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
-          session[:use_result_id].each_with_index do |id, index|
-            @use_result_cache = Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
-          end
+        # 取得したデータを必要なものだけにして、日本語に翻訳
+        instance_translate = LlmTranslate.new()
+        @use_result = instance_translate.llm_translate(@spoonacular_api_result)
+
+        # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
+        session[:use_result_id].each_with_index do |id, index|
+          Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
         end
       end
+      Rails.logger.info(@use_result.map { |result| result["title"]})
 
     # セッションが残っていないパターン（トップページのmoodから検索する場合）
     else
@@ -47,7 +51,7 @@ class RecipesController < ApplicationController
 
         # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
         session[:use_result_id].each_with_index do |id, index|
-          @use_result_cache = Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
+          Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
         end
       end
     end
