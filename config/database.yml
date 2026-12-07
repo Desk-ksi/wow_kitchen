@@ -24,8 +24,13 @@ default: &default
 
 
 development:
-  <<: *default
-  database: myapp_development
+  primary:
+    <<: *default
+    database: myapp_development
+  cache:
+    <<: *default
+    database: myapp_development_cache
+    migrations_paths: db/cache_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.
@@ -97,6 +102,7 @@ production:
     <<: *primary_production
     database: myapp_production_cache
     migrations_paths: db/cache_migrate
+    password: <%= ENV["CACHE_DATABASE_URL"]
   queue:
     <<: *primary_production
     database: myapp_production_queue

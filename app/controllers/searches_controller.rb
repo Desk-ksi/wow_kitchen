@@ -6,6 +6,13 @@ class SearchesController < ApplicationController
     mood = params[:mood]
     # llmが出力したSpoonacularAPIに渡すハッシュをsessionに保存
     session[:result] = instance.mood_change(mood)
+
+    # llm_moodの後にSpoonacularAPIでレシピを取得するわけだが、そこで以前レシピを取得した時のsessionが残っていたら、
+    # 以前取得したレシピを取得するロジックになっているため、ここでsessionをnilにしておく
+    if session[:use_result_id]
+      session[:use_result_id] = nil
+    end
+
     # ちゃんとLLMが出力しているかの確認をするためにログにセッションを出力する
     Rails.logger.info(session[:result])
     redirect_to controller: :recipes, action: :index
