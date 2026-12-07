@@ -1,34 +1,55 @@
 class RecipesController < ApplicationController
   def index
+    # キャッシュにデータがあればそこから取得->session[:use_result_id]があればそこからSpoonacularAPIを呼んで取得->spoonacular_api_paramsを使ってSpoonacularAPIから取得
 
-    spoonacular_api_params = session[:result]
-    session[:result] = nil
-    # Spoonacularに渡すわけではない、ハッシュ（どんなふうに検索するか）を取り除いておく
-    @search_summary_ja = spoonacular_api_params["summary_ja"]
-    spoonacular_api_params.delete("summary_ja")
+    # キャッシュにレシピデータがあれば、キャッシュからデータを取得する
+    if session[:use_result_id]
+      session[:use_result_id].each do |id|
+        @use_result_cache = Rails.cache.fetch(id, expires_in: 1.hour) do
+          # ここから下はキャッシュには残っていない（1時間以上経過）だけど、sessionにレシピIDは残っているパターン
+          # セッションに残っているIDをもとにレシピデータを取得
+          instance = SpoonacularApiId.new()
+          @spoonacular_api_result = instance.spoonacular_api_get(session[:use_result_id])
 
-    # SpoonacularApiクラスをインスタンス化して、spoonacular_api_getメソッドを使えるようにする
-    instance = SpoonacularApi.new()
-    @spoonacular_api_result = instance.spoonacular_api_get(spoonacular_api_params)
+          # 取得したデータを必要なものだけにして、日本語に翻訳
+          instance_translate = LlmTranslate.new()
+          @use_result = instance_translate.llm_translate(@spoonacular_api_result)
 
-    # SpoonacularAPIからの出力がなかったら、トップページに遷移して、フラッシュメッセージを表示する
-    if @spoonacular_api_result["results"].empty?
-      redirect_to root_path, danger: "#{@search_summary_ja}で検索しましたが、レシピが見つかりませんでした"
-    else
-      # SpoonacularAPIの出力の中で、必要なkeyだけを取り出すためのメソッドを呼び出す(最終的には翻訳したデータを取り出す)
-      instance_translate = LlmTranslate.new()
-      @use_result = instance_translate.llm_translate(@spoonacular_api_result)
-
-      # キャッシュのkeyにするためのレシピのIDを取得し、セッションに保存する
-      session[:use_result_id] = @use_result.map { |result| result["id"]}
-
-      # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
-      session[:use_result_id].each_with_index do |id, index|
-        @use_result_cache = Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
+          # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
+          session[:use_result_id].each_with_index do |id, index|
+            @use_result_cache = Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
+          end
+        end
       end
 
-      # @use_resultにキャッシュから読み込んだレシピデータを配列で入れておく
-      @use_result = session[:use_result_id].map { |result_id| Rails.cache.read(result_id) }
+    # セッションが残っていないパターン（トップページのmoodから検索する場合）
+    else
+      spoonacular_api_params = session[:result]
+      session[:result] = nil
+      # Spoonacularに渡すわけではない、ハッシュ（どんなふうに検索するか）を取り除いておく
+      @search_summary_ja = spoonacular_api_params["summary_ja"]
+      spoonacular_api_params.delete("summary_ja")
+
+      # SpoonacularApiクラスをインスタンス化して、spoonacular_api_getメソッドを使えるようにする
+      instance = SpoonacularApi.new()
+      @spoonacular_api_result = instance.spoonacular_api_get(spoonacular_api_params)
+
+      # SpoonacularAPIからの出力がなかったら、トップページに遷移して、フラッシュメッセージを表示する
+      if @spoonacular_api_result["results"].empty?
+        redirect_to root_path, danger: "#{@search_summary_ja}で検索しましたが、レシピが見つかりませんでした"
+      else
+        # SpoonacularAPIの出力の中で、必要なkeyだけを取り出すためのメソッドを呼び出す(最終的には翻訳したデータを取り出す)
+        instance_translate = LlmTranslate.new()
+        @use_result = instance_translate.llm_translate(@spoonacular_api_result)
+
+        # キャッシュのkeyにするためのレシピのIDを取得し、セッションに保存する
+        session[:use_result_id] = @use_result.map { |result| result["id"]}
+
+        # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
+        session[:use_result_id].each_with_index do |id, index|
+          @use_result_cache = Rails.cache.write(id, @use_result[index], expires_in: 1.hour)
+        end
+      end
     end
   end
 end
