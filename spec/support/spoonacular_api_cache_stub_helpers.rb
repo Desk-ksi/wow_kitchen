@@ -1,0 +1,28 @@
+class SpoonacularApiCacheStub
+
+  def spoonacular_api_cache_stub
+    # getリクエストにqueryを追加して、追加するqueryは部分一致してたらリクエストがいくようになっている（hash_including）
+    WebMock.stub_request(:get, "https://api.spoonacular.com/recipes/complexSearch").with(query: hash_including({ "query" => "barbecue" }))
+            # リクエストに対する偽のSpoonacularのレスポンス。レスポンスの基本形を公式で見て、必要なところをレスポンスとして指定する
+            # レシピがなかった時の出力  {"results" => [], "offset" => 0, "number" => 3, "totalResults" => 0}
+            .to_return(status: 200,
+              body: { "results": [{"id": 663177, "title": "Thai-Style Mussels"}, {"id": 663113, "title": "Thai Green Mango Salad"}, {"id": 645474, "title": "Green Mango Salad - Thai Side Dish"}], "offset": 0, "number": 3, "totalResults": 13
+             }.to_json
+              # https://github.com/bblimke/webmock/issues/449
+              # .to_jsonを付けずにテストを実行したら、ハッシュはレスポンスで返せないとエラーになった
+              # .to_jsonか.to_xmlしなさいとあったため、.to_jsonでJSON形式の文字列変換する
+            )
+  end
+
+  def llm_mood_change_cache_stub
+  # SpoonacularApiのテストをするための検索条件をllmが返すスタブを作成
+    WebMock.stub_request(:post, "https://api.anthropic.com/v1/messages")
+            .to_return_json(status: 200,
+              body: { "content": [
+                "text": "{ \"query\": \"barbecue\", \"cuisine\": \"Thai\", \"type\": \"main course\", \"summary_ja\": \"タイ料理\" }",
+                "type": "text"
+              ] }.to_json
+            )
+  end
+
+end
