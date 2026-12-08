@@ -9,27 +9,39 @@
 
   <!-- レシピ3件 -->
   <div class="row g-4 mb-5">
-    <% @use_result.each do |result| %>
+    <% @use_result.each_with_index do |result, index| %>
       <div class="col-12 col-md-6 col-lg-4">   
         <article class="wk-card">
           <div class="wk-card-img">
-            <span class="recipes-pick"><i class="bi bi-fire text-danger"></i> PICK 01</span>
-            <%= image_tag result["image"], alt: "提案したレシピの画像" %>
-            <% cuisines_name = "" %>
-            <% result["cuisines"].each do |cuisines| %>
-              <% cuisines_name = cuisines_name + "・" + cuisines %>
+            <span class="recipes-pick"><i class="bi bi-fire text-danger"></i> PICK <%= index+1 %></span>
+            <% if result["image"].blank? %>
+              <%= image_tag "wow_kitchen_top.jpeg", alt: "Wow!kitchen" %>
+            <% else %>
+              <%= image_tag result["image"], alt: "提案したレシピの画像" %>
             <% end %>
-            <span class="wk-badge-country recipes-country"><i class="bi bi-geo-alt-fill"></i><%= cuisines_name %></span>
+            <% if result["cuisines"].present? %>
+              <%# cuisinesは配列で出てくる。その配列の要素を・で繋ぎたいため、joinして引数に"・"を渡す %>
+              <span class="wk-badge-country recipes-country"><i class="bi bi-geo-alt-fill"></i><%= result["cuisines"].join("・") %></span>
+            <% end %>
           </div>
           <div class="wk-card-body">
             <div class="d-flex flex-wrap gap-2">
-              <% result["dishTypes"].each do |dishTypes| %>
-                <span class="wk-pill"><i class="bi bi-tag-fill"></i><%= dishTypes %></span>
+              <% if result["dishTypes"].present? %>
+                <% result["dishTypes"].each do |dishTypes| %>
+                  <span class="wk-pill"><i class="bi bi-tag-fill"></i><%= dishTypes %></span>
+                <% end %>
               <% end %>
-              <span class="wk-pill wk-pill-time"><i class="bi bi-clock-fill"></i><%= result["readyInMinutes"] %></span>
+              <% if result["readyInMinutes"].present? %>
+                <span class="wk-pill wk-pill-time"><i class="bi bi-clock-fill"></i><%= result["readyInMinutes"] %>分</span>
+              <% end %>
             </div>
-            <h2 class="recipes-title"><%= result["title"] %></h2>
-            <p class="recipes-description"><%= result["summary"] %></p>
+            <% if result["title"].present? %>
+              <h2 class="recipes-title"><%= result["title"] %></h2>
+            <% end %>
+            <% if result["summary"].present? %>
+              <%# summaryにはHTMLタグが入っている。rubyを使うときのあれで囲むことで安全にはなっているが、HTMLタグが文面に出てしまうため、strip_tagsでタグだけ消す %>
+              <p class="recipes-description"><%= strip_tags(result["summary"]) %></p>
+            <% end %>
             <%= link_to "#", class: "wk-btn wk-btn-primary w-100" do %> 
               レシピ詳細<i class="bi bi-arrow-right-circle-fill"></i>
             <% end %>
