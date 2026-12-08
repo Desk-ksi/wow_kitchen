@@ -1,1 +1,73 @@
-<h1>届いてるよー</h1>
+<main class="container py-5">
+
+  <!-- 見出し -->
+  <div class="text-center mb-5">
+    <div class="wk-tag"><i class="bi bi-stars"></i>SPECIAL CURATION</div>
+    <h1 class="recipes-heading"><span class="wk-marker">こんなレシピはいかがですか？</span></h1>
+    <p class="recipes-lead mb-0">あなたの気分に合わせて、海外のレシピを選びました！</p>
+  </div>
+
+  <!-- レシピ3件 -->
+  <div class="row g-4 mb-5">
+    <% @use_result.each_with_index do |result, index| %>
+      <div class="col-12 col-md-6 col-lg-4">   
+        <article class="wk-card">
+          <div class="wk-card-img">
+            <span class="recipes-pick"><i class="bi bi-fire text-danger"></i> PICK <%= index+1 %></span>
+            <% if result["image"].blank? %>
+              <%= image_tag "image_wait.jpeg", alt: "Wow!kitchen" %>
+            <% else %>
+              <%= image_tag result["image"], alt: "提案したレシピの画像" %>
+            <% end %>
+            <% if result["cuisines"].present? %>
+              <%# cuisinesは配列で出てくる。その配列の要素を・で繋ぎたいため、joinして引数に"・"を渡す %>
+              <span class="wk-badge-country recipes-country"><i class="bi bi-geo-alt-fill"></i><%= result["cuisines"].join("・") %></span>
+            <% end %>
+          </div>
+          <div class="wk-card-body">
+            <div class="d-flex flex-wrap gap-2">
+              <% if result["dishTypes"].present? %>
+                <% result["dishTypes"].each do |dishTypes| %>
+                  <span class="wk-pill"><i class="bi bi-tag-fill"></i><%= dishTypes %></span>
+                <% end %>
+              <% end %>
+              <% if result["readyInMinutes"].present? %>
+                <span class="wk-pill wk-pill-time"><i class="bi bi-clock-fill"></i><%= result["readyInMinutes"] %>分</span>
+              <% end %>
+            </div>
+            <% if result["title"].present? %>
+              <h2 class="recipes-title"><%= result["title"] %></h2>
+            <% end %>
+            <% if result["summary"].present? %>
+              <%# summaryにはHTMLタグが入っている。rubyを使うときのあれで囲むことで安全にはなっているが、HTMLタグが文面に出てしまうため、strip_tagsでタグだけ消す %>
+              <p class="recipes-description"><%= strip_tags(result["summary"]) %></p>
+            <% end %>
+            <%= link_to "#", class: "wk-btn wk-btn-primary w-100" do %> 
+              レシピ詳細<i class="bi bi-arrow-right-circle-fill"></i>
+            <% end %>
+          </div>
+        </article>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- 注意事項とSpoonacularのクレジット -->
+  <div class="text-center">
+    <p class="wk-credit mb-2">
+      <i class="bi bi-info-circle text-success"></i>
+      <span>カロリーや費用などの数値は目安で不正確な場合があります</span>
+    </p>
+    <p class="wk-credit mb-2">
+      <i class="bi bi-info-circle text-success"></i>
+      <span>アレルギーのある方は必ず材料をご確認ください</span>
+    </p>
+    <p class="wk-credit mb-2">
+      <i class="bi bi-translate text-success"></i>
+      <span>レシピの日本語はAIによる翻訳のため、不自然な表現や誤りが含まれることがあります</span>
+    </p>
+    <p class="wk-credit mb-0">
+      <i class="bi bi-database-check text-success"></i>
+      <span>レシピデータの提供元 <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">spoonacular</a></span>
+    </p>
+  </div>
+</main>
