@@ -15,7 +15,7 @@
           <div class="wk-card-img">
             <span class="recipes-pick"><i class="bi bi-fire text-danger"></i> PICK <%= index+1 %></span>
             <% if result["image"].blank? %>
-              <%= image_tag "wow_kitchen_top.jpeg", alt: "Wow!kitchen" %>
+              <%= image_tag "image_wait.jpeg", alt: "Wow!kitchen" %>
             <% else %>
               <%= image_tag result["image"], alt: "提案したレシピの画像" %>
             <% end %>
@@ -51,11 +51,23 @@
     <% end %>
   </div>
 
-  <!-- Spoonacularのクレジット -->
+  <!-- 注意事項とSpoonacularのクレジット -->
   <div class="text-center">
+    <p class="wk-credit mb-2">
+      <i class="bi bi-info-circle text-success"></i>
+      <span>カロリーや費用などの数値は目安で不正確な場合があります</span>
+    </p>
+    <p class="wk-credit mb-2">
+      <i class="bi bi-info-circle text-success"></i>
+      <span>アレルギーのある方は必ず材料をご確認ください</span>
+    </p>
+    <p class="wk-credit mb-2">
+      <i class="bi bi-translate text-success"></i>
+      <span>レシピの日本語はAIによる翻訳のため、不自然な表現や誤りが含まれることがあります</span>
+    </p>
     <p class="wk-credit mb-0">
       <i class="bi bi-database-check text-success"></i>
-      <span>Recipe data provided by <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">spoonacular</a></span>
+      <span>レシピデータの提供元 <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">spoonacular</a></span>
     </p>
   </div>
 </main>
