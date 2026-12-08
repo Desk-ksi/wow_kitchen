@@ -12,12 +12,16 @@ RSpec.describe "Caches", type: :system do
     before { spoonacular_api_id_cache_stub }
     let(:user) { FactoryBot.create(:user) }
     context "レシピ出力後の出力方法の確認" do
-      it "レシピが3件出力されるか" do
+      it "レシピが3件出力され、出力後はキャッシュからデータを取得し、1時間経過後は再度IDでレシピを検索するか" do
         login(user)
         find("#mood").set("東南アジアの激辛料理")
         click_on "検索！"
         expect(page).to have_current_path(recipes_path)
-        expect(page).to have_content("届いてるよー")
+        expect(page).to have_content("こんなレシピはいかがですか？")
+        expect(page).to have_content("ムール貝のタイ風蒸し")
+        expect(page).to have_content("ヤム・マムアン")
+        expect(page).to have_content("タイ風グリーンマンゴーサラダ")
+        expect(page).to have_css(".wk-card", count: 3)
         # このテスト内でAPIにリクエストを行ったかを確認している（以下参考のURL）
         # https://shinkufencer.hateblo.jp/entry/2019/01/18/233000#:~:text=https%3A//example.com%20%E3%81%AB%201%E5%9B%9E%E3%81%A7%E3%82%82get%E3%81%97%E3%81%9F%E3%81%8B%E3%82%92%E6%9B%B8%E3%81%8D%E3%81%9F%E3%81%84%E5%A0%B4%E5%90%88%E3%81%AF%E4%B8%8B%E8%A8%98
         # https://github.com/bblimke/webmock#:~:text=RSpec%E3%81%A7%E6%9C%9F%E5%BE%85%E5%80%A4%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8Ba_request
@@ -54,7 +58,11 @@ RSpec.describe "Caches", type: :system do
         travel 1.hour + 1.minute
         visit recipes_path
         expect(page).to have_current_path(recipes_path)
-        expect(page).to have_content("届いてるよー")
+        expect(page).to have_content("こんなレシピはいかがですか？")
+        expect(page).to have_content("ムール貝のタイ風蒸し")
+        expect(page).to have_content("ヤム・マムアン")
+        expect(page).to have_content("タイ風グリーンマンゴーサラダ")
+        expect(page).to have_css(".wk-card", count: 3)
         expect(a_request(:get, "https://api.spoonacular.com/recipes/complexSearch")
         .with(query: hash_including({ "query" => "barbecue" }))).to have_been_made.once
         expect(a_request(:post, "https://api.anthropic.com/v1/messages")
