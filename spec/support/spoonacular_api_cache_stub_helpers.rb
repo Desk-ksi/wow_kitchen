@@ -1,5 +1,4 @@
 module SpoonacularApiCacheStub
-
   def spoonacular_api_cache_stub
     # getリクエストにqueryを追加して、追加するqueryは部分一致してたらリクエストがいくようになっている（hash_including）
     WebMock.stub_request(:get, "https://api.spoonacular.com/recipes/complexSearch")
@@ -16,12 +15,12 @@ module SpoonacularApiCacheStub
   end
 
   def llm_mood_change_cache_stub
-  # SpoonacularApiのテストをするための検索条件をllmが返すスタブを作成
+    # SpoonacularApiのテストをするための検索条件をllmが返すスタブを作成
     WebMock.stub_request(:post, "https://api.anthropic.com/v1/messages")
             # スタブはメソッド名ではなく、どんなリクエストをするかで、どのメソッドが動くか判断しているため、mood_changeとtranslateのリクエストの区別がつかなくなる
             # だからそれぞれ固有のリクエストの中身を示すことで、このリクエストはこのメソッドと示している。hash_includingを使うことで、リクエストのbody内に以下の情報が含まれていればOK
             # mood_changeはユーザーから送られてくる、情報がテストでは決まっているため、それで特定できる
-            .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ]}))
+            .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ] }))
             .to_return_json(status: 200,
               body: { "content": [
                 "text": "{ \"query\": \"barbecue\", \"cuisine\": \"Thai\", \"type\": \"main course\", \"summary_ja\": \"タイ料理\" }",
@@ -93,5 +92,4 @@ module SpoonacularApiCacheStub
                   "マンゴーとトマトをボウルに混ぜ、ドレッシングを加えます。", [ "タイ料理", "アジア料理" ], [ "副菜" ])
     ]
   end
-
 end

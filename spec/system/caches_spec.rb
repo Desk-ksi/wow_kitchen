@@ -21,13 +21,13 @@ RSpec.describe "Caches", type: :system do
         # このテスト内でAPIにリクエストを行ったかを確認している（以下参考のURL）
         # https://shinkufencer.hateblo.jp/entry/2019/01/18/233000#:~:text=https%3A//example.com%20%E3%81%AB%201%E5%9B%9E%E3%81%A7%E3%82%82get%E3%81%97%E3%81%9F%E3%81%8B%E3%82%92%E6%9B%B8%E3%81%8D%E3%81%9F%E3%81%84%E5%A0%B4%E5%90%88%E3%81%AF%E4%B8%8B%E8%A8%98
         # https://github.com/bblimke/webmock#:~:text=RSpec%E3%81%A7%E6%9C%9F%E5%BE%85%E5%80%A4%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%99%E3%82%8Ba_request
-        
+
         # テスト内で、spoonacularAPIを読んでいるか確認(once 1回だけ呼ばれたか)
         expect(a_request(:get, "https://api.spoonacular.com/recipes/complexSearch")
         .with(query: hash_including({ "query" => "barbecue" }))).to have_been_made.once
         # テスト内でllmのmood_changeをAPIで呼び出しているか確認
         expect(a_request(:post, "https://api.anthropic.com/v1/messages")
-        .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ]}))).to have_been_made.once
+        .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ] }))).to have_been_made.once
         # テスト内でllmのtranslateをAPIで呼び出しているか確認
         expect(a_request(:post, "https://api.anthropic.com/v1/messages")
         .with(body: hash_including({ system: /料理レシピの翻訳家/ }))).to have_been_made.once
@@ -41,7 +41,7 @@ RSpec.describe "Caches", type: :system do
         expect(a_request(:get, "https://api.spoonacular.com/recipes/complexSearch")
         .with(query: hash_including({ "query" => "barbecue" }))).to have_been_made.once
         expect(a_request(:post, "https://api.anthropic.com/v1/messages")
-        .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ]}))).to have_been_made.once
+        .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ] }))).to have_been_made.once
         expect(a_request(:post, "https://api.anthropic.com/v1/messages")
         .with(body: hash_including({ system: /料理レシピの翻訳家/ }))).to have_been_made.once
         # IDを元にspoonacularAPIを呼び出していないか確認
@@ -58,7 +58,7 @@ RSpec.describe "Caches", type: :system do
         expect(a_request(:get, "https://api.spoonacular.com/recipes/complexSearch")
         .with(query: hash_including({ "query" => "barbecue" }))).to have_been_made.once
         expect(a_request(:post, "https://api.anthropic.com/v1/messages")
-        .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ]}))).to have_been_made.once
+        .with(body: hash_including({ messages: [ { role: "user", content: "東南アジアの激辛料理" } ] }))).to have_been_made.once
         # ここは再度spoonacularAPIを呼んでいるため、翻訳も使うはず。ということはリクエスト回数が2回になっているはず
         expect(a_request(:post, "https://api.anthropic.com/v1/messages")
         .with(body: hash_including({ system: /料理レシピの翻訳家/ }))).to have_been_made.twice
