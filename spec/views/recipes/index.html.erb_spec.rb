@@ -42,6 +42,10 @@ RSpec.describe "recipes/index", type: :view do
         expect(rendered).to have_content("マンゴーとトマトをボウルに混ぜ、ドレッシングを加えます。")
       end
 
+      it "レシピ詳細画面へのリンクボタンが表示されているか" do
+        expect(rendered).to have_selector(".recipes-show-link", count: 3)
+      end
+
       it "注意事項やクレジットが表示されているか" do
         expect(rendered).to have_content("カロリーや費用などの数値は目安で不正確な場合があります")
         expect(rendered).to have_content("アレルギーのある方は必ず材料をご確認ください")
