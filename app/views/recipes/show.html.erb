@@ -76,31 +76,35 @@
     <section class="show-steps">
       <h2 class="show-steps-title"><span class="wk-marker"><i class="bi bi-fire text-danger me-1"></i>作り方</span></h2>
       <div class="row g-3 mb-3">
-        <% @use_result["analyzedInstructions"].each do |analyzedInstructions| %>
-          <% analyzedInstructions["steps"].each do |steps| %>
-            <div class="col-12 col-md-6">
-              <div class="show-step">
-                <span class="show-step-number mb-3">手順<%= steps["number"] %></span>
-                <p><%= steps["step"] %></p>
-                <% if steps["ingredients"].present? %>
-                  <span class="show-step-number mt-3">この手順で使う材料</span>
-                  <div class="d-flex flex-wrap gap-3 mt-2">
-                    <% steps["ingredients"].each do |ingredients| %>
-                      <div class="d-flex align-items-center gap-2">
-                        <% if ingredients["image"].present? %>
-                          <% if ingredients["image"].start_with?("http") %>
-                            <%= image_tag ingredients["image"], alt: ingredients["name"], width: 40, height: 40 %>
-                          <% else %>
-                            <%= image_tag "https://img.spoonacular.com/ingredients_100x100/#{ingredients['image']}", alt: ingredients["name"], width: 40, height: 40 %>
-                          <% end %>
+        <% if @use_result["analyzedInstructions"].present? %>
+          <% @use_result["analyzedInstructions"].each do |analyzedInstructions| %>
+            <% if analyzedInstructions["steps"].present? %>
+              <% analyzedInstructions["steps"].each do |steps| %>
+                <div class="col-12 col-md-6">
+                  <div class="show-step">
+                    <span class="show-step-number mb-3">手順<%= steps["number"] %></span>
+                    <p><%= steps["step"] %></p>
+                    <% if steps["ingredients"].present? %>
+                      <span class="show-step-number mt-3">この手順で使う材料</span>
+                      <div class="d-flex flex-wrap gap-3 mt-2">
+                        <% steps["ingredients"].each do |ingredients| %>
+                          <div class="d-flex align-items-center gap-2">
+                            <% if ingredients["image"].present? %>
+                              <% if ingredients["image"].start_with?("http") %>
+                                <%= image_tag ingredients["image"], alt: ingredients["name"], width: 40, height: 40 %>
+                              <% else %>
+                                <%= image_tag "https://img.spoonacular.com/ingredients_100x100/#{ingredients['image']}", alt: ingredients["name"], width: 40, height: 40 %>
+                              <% end %>
+                            <% end %>
+                            <span><%= ingredients["name"] %></span>
+                          </div>
                         <% end %>
-                        <span><%= ingredients["name"] %></span>
                       </div>
                     <% end %>
                   </div>
-                <% end %>
-              </div>
-            </div>
+                </div>
+              <% end %>
+            <% end %>
           <% end %>
         <% end %>
       </div>
@@ -109,13 +113,29 @@
     <!-- 出典・注意書き・クレジット -->
     <div class="show-meta">
       <p class="mb-1">
-        <i class="bi bi-link-45deg"></i> 出典：<a href="#" target="_blank" rel="noopener">(元サイト名)</a>
+        <% if @use_result["sourceUrl"].present? %>
+          <%= link_to @use_result["sourceUrl"], target: "_blank", rel: "noopener" do %>
+            <i class="bi bi-link-45deg"></i> レシピ出典元（<%= @use_result["sourceName"] %>）
+          <% end %>
+        <% end %>
+      </p>
+      <% if @use_result["creditsText"].present? %>
+        <p class="mb-0">
+          <%= @use_result["creditsText"] %>
+        </p>
+      <% end %>
+      <% if @use_result["license"].present? %>
+        <p class="mb-0">
+          ライセンス：<%= @use_result["license"] %>
+        </p>
+      <% end %>
+      <p class="mb-0">
+        <%= link_to "https://spoonacular.com/food-api", target: "_blank", rel: "noopener" do %>
+          <i class="bi bi-link-45deg"></i>レシピ提供サイト：spoonacular
+        <% end %>
       </p>
       <p class="small mb-2">
         <i class="bi bi-shield-exclamation"></i> ※翻訳はAIによるものです。アレルギーや栄養成分は、各自でご確認ください。
-      </p>
-      <p class="mb-0">
-        Recipe data provided by <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">spoonacular</a>
       </p>
     </div>
 
