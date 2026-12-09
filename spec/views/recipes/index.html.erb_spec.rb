@@ -10,7 +10,7 @@ RSpec.describe "recipes/index", type: :view do
     before { render } # :template => "recipes/index"
     context "レシピ一覧画面に必要なデータが出力されているか" do
       it "料理名が3件出力されているか" do
-        expect(rendered).to have_content("ムール貝のタイ風蒸し") 
+        expect(rendered).to have_content("ムール貝のタイ風蒸し")
         expect(rendered).to have_content("タイ風グリーンマンゴーサラダ")
         expect(rendered).to have_content("ヤム・マムアン")
       end
