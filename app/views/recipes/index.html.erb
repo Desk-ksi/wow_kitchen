@@ -15,7 +15,7 @@
           <div class="wk-card-img">
             <span class="recipes-pick"><i class="bi bi-fire text-danger"></i> PICK <%= index+1 %></span>
             <% if result["image"].blank? %>
-              <%= image_tag "image_wait.jpeg", alt: "Wow!kitchen" %>
+              <%= image_tag "image_wait.jpeg", alt: "Wow!kitchen", class: "not_image_default" %>
             <% else %>
               <%= image_tag result["image"], alt: "提案したレシピの画像" %>
             <% end %>
@@ -42,7 +42,7 @@
               <%# summaryにはHTMLタグが入っている。rubyを使うときのあれで囲むことで安全にはなっているが、HTMLタグが文面に出てしまうため、strip_tagsでタグだけ消す %>
               <p class="recipes-description"><%= strip_tags(result["summary"]) %></p>
             <% end %>
-            <%= link_to "#", class: "wk-btn wk-btn-primary w-100" do %> 
+            <%= link_to "#", class: "wk-btn wk-btn-primary w-100 recipes-show-link" do %> 
               レシピ詳細<i class="bi bi-arrow-right-circle-fill"></i>
             <% end %>
           </div>
@@ -67,7 +67,7 @@
     </p>
     <p class="wk-credit mb-0">
       <i class="bi bi-database-check text-success"></i>
-      <span>レシピデータの提供元 <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener">spoonacular</a></span>
+      <span>レシピデータの提供元 <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener" id="spoonacular_link">spoonacular</a></span>
     </p>
   </div>
 </main>
