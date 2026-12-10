@@ -1,0 +1,143 @@
+<main class="container py-4 py-lg-5">
+  <div class="show-layout">
+
+    <!-- 写真 -->
+    <div class="show-photo">
+      <% if @use_result["cuisines"].present? %>
+        <span class="wk-badge-country"><i class="bi bi-geo-alt-fill"></i><%= @use_result["cuisines"].join("・") %></span>
+      <% end %>
+      <% if @use_result["image"].blank? %>
+        <%= image_tag "image_wait.jpeg", alt: "Wow!kitchen", class: "not_image_default" %>
+      <% else %>
+        <%= image_tag @use_result["image"], alt: "提案したレシピの画像" %>
+      <% end %>
+    </div>
+
+    <!-- 情報・材料・置き換えボタン -->
+    <aside class="show-side">
+      <div class="d-flex flex-wrap gap-2">
+        <% if @use_result["dishTypes"].present? %>
+          <% @use_result["dishTypes"].each do |dishTypes| %>
+            <span class="wk-pill"><i class="bi bi-tag-fill"></i><%= dishTypes %></span>
+          <% end %>
+        <% end %>
+        <% if @use_result["readyInMinutes"].present? %>
+         <span class="wk-pill wk-pill-time"><i class="bi bi-clock-fill"></i><%= @use_result["readyInMinutes"] %>分</span>
+        <% end %>
+      </div>
+      <% if @use_result["title"].present? %>
+        <h1 class="show-title"><%= @use_result["title"] %></h1>
+      <% end %>
+      <% if @use_result["summary"].present? %>
+        <p class="show-description"><%= strip_tags(@use_result["summary"]) %></p>
+      <% end %>
+
+      <!-- Spoonacularでの評価 -->
+      <% if @use_result["aggregateLikes"].present? || @use_result["spoonacularScore"].present? %>
+        <div class="show-stats">
+          <% if @use_result["aggregateLikes"].present? %>
+            <div class="show-stat">
+              <span class="show-stat-icon show-stat-icon-like"><i class="bi bi-heart-fill"></i></span>
+              <span class="show-stat-label">いいね</span>
+              <span class="show-stat-value"><%= @use_result["aggregateLikes"] %></span>
+              <span class="show-stat-note">レシピサイトでのいいね数</span>
+            </div>
+          <% end %>
+          <% if @use_result["spoonacularScore"].present? %>
+            <div class="show-stat">
+              <span class="show-stat-icon show-stat-icon-score"><i class="bi bi-star-fill"></i></span>
+              <span class="show-stat-label">スコア</span>
+              <span class="show-stat-value"><%= @use_result["spoonacularScore"].round %></span>
+              <span class="show-stat-note">健康面や人気度から自動計算</span>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+
+      <!-- 材料 -->
+      <h2 class="show-section-title"><i class="bi bi-basket3-fill text-warning me-1"></i>材料</h2>
+      <table class="show-ingredients">
+        <tbody>
+          <% if @use_result["extendedIngredients"].present? %>
+            <% @use_result["extendedIngredients"].each do |extendedIngredients| %>
+              <tr><td style="text-align: left;"><%= extendedIngredients["original"] %></td></tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+
+      <%= link_to "#", class: "wk-btn show-convert-btn" do %>
+        <i class="bi bi-magic"></i>日本によくある材料や調味料に変換する
+      <% end %>
+      <p class="show-convert-hint">近所のスーパーで買える材料を提案します</p>
+    </aside>
+
+    <!-- 手順 -->
+    <section class="show-steps">
+      <h2 class="show-steps-title"><span class="wk-marker"><i class="bi bi-fire text-danger me-1"></i>作り方</span></h2>
+      <div class="row g-3 mb-3">
+        <% if @use_result["analyzedInstructions"].present? %>
+          <% @use_result["analyzedInstructions"].each do |analyzedInstructions| %>
+            <% if analyzedInstructions["steps"].present? %>
+              <% analyzedInstructions["steps"].each do |steps| %>
+                <div class="col-12 col-md-6">
+                  <div class="show-step">
+                    <span class="show-step-number mb-3">手順<%= steps["number"] %></span>
+                    <p><%= steps["step"] %></p>
+                    <% if steps["ingredients"].present? %>
+                      <span class="show-step-number mt-3">この手順で使う材料</span>
+                      <div class="d-flex flex-wrap gap-3 mt-2">
+                        <% steps["ingredients"].each do |ingredients| %>
+                          <div class="d-flex align-items-center gap-2">
+                            <% if ingredients["image"].present? %>
+                              <% if ingredients["image"].start_with?("http") %>
+                                <%= image_tag ingredients["image"], alt: ingredients["name"], width: 40, height: 40 %>
+                              <% else %>
+                                <%= image_tag "https://img.spoonacular.com/ingredients_100x100/#{ingredients['image']}", alt: ingredients["name"], width: 40, height: 40 %>
+                              <% end %>
+                            <% end %>
+                            <span><%= ingredients["name"] %></span>
+                          </div>
+                        <% end %>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+
+    <!-- 出典・注意書き・クレジット -->
+    <div class="show-meta">
+      <p class="mb-1">
+        <% if @use_result["sourceUrl"].present? %>
+          <%= link_to @use_result["sourceUrl"], target: "_blank", rel: "noopener" do %>
+            <i class="bi bi-link-45deg"></i> レシピ出典元（<%= @use_result["sourceName"] %>）
+          <% end %>
+        <% end %>
+      </p>
+      <% if @use_result["creditsText"].present? %>
+        <p class="mb-0">
+          <%= @use_result["creditsText"] %>
+        </p>
+      <% end %>
+      <% if @use_result["license"].present? %>
+        <p class="mb-0">
+          ライセンス：<%= @use_result["license"] %>
+        </p>
+      <% end %>
+      <p class="mb-0">
+        <%= link_to "https://spoonacular.com/food-api", target: "_blank", rel: "noopener" do %>
+          <i class="bi bi-link-45deg"></i>レシピ提供サイト：spoonacular
+        <% end %>
+      </p>
+      <p class="small mb-2">
+        <i class="bi bi-shield-exclamation"></i> ※翻訳はAIによるものです。アレルギーや栄養成分は、各自でご確認ください。
+      </p>
+    </div>
+
+  </div>
+</main>

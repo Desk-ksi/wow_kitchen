@@ -42,7 +42,7 @@
               <%# summaryにはHTMLタグが入っている。rubyを使うときのあれで囲むことで安全にはなっているが、HTMLタグが文面に出てしまうため、strip_tagsでタグだけ消す %>
               <p class="recipes-description"><%= strip_tags(result["summary"]) %></p>
             <% end %>
-            <%= link_to "#", class: "wk-btn wk-btn-primary w-100 recipes-show-link" do %> 
+            <%= link_to recipe_path(result["id"]), class: "wk-btn wk-btn-primary w-100 recipes-show-link" do %> 
               レシピ詳細<i class="bi bi-arrow-right-circle-fill"></i>
             <% end %>
           </div>

@@ -62,4 +62,8 @@ class RecipesController < ApplicationController
       end
     end
   end
+
+  def show
+    @use_result = Rails.cache.read(params[:id])
+  end
 end

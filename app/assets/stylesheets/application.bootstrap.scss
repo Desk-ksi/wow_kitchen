@@ -686,6 +686,64 @@ main {
   text-align: center;
 }
 
+/* ---------- スコア表示 ---------- */ 
+
+.show-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.show-stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #fff;
+  border: 2px solid #212529;
+  border-radius: 12px;
+}
+
+.show-stat-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+.show-stat-icon-like {
+  color: #e0245e;
+  background-color: #fde8ef;
+}
+
+.show-stat-icon-score {
+  color: #b7791f;
+  background-color: #fff8e1;
+}
+
+.show-stat-label {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.show-stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.show-stat-note {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
 /* ---------- 手順 ---------- */
 .show-steps-title {
   display: inline-block;
