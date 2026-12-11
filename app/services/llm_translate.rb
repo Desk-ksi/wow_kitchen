@@ -50,7 +50,7 @@ class LlmTranslate
       # ここで使用するクロードのモデル
       model: "claude-sonnet-5-5",
       # 最大出力トークン
-      max_tokens: 10000,
+      max_tokens: 20000,
       # LLMの前提条件（上で書いているヒアドキュメントをプロンプトとしている）
       system: PROMPT,
       # ユーザーからの入力

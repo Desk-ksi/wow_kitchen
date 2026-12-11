@@ -82,11 +82,21 @@ RSpec.configure do |config|
 
   # system specでテストを動かすブラウザの設定
   config.before(:each, type: :system) do
-    driven_by :remote_chrome
+    # CIのシステムテストがかなりの頻度でNet::ReadTimeout with #<TCPSocket:(closed)>エラーになる
+    # これはシステムテストがブラウザへの通信がタイムアウトしているためらしい
+    # seleniumはChromeと通信していて、その通信がタイムアウトしているからかもしれない
+    # https://qiita.com/kazutosato/items/5e123aaa6d37c8486053#:~:text=system%E3%83%86%E3%82%B9%E3%83%88%E3%81%A7%20Net%3A%3AReadTimeout%20%E3%81%8C%E5%87%BA%E3%82%8B%E3%81%A8%E3%81%8D%E3%81%AE%E5%AF%BE%E5%BF%9C
+    driven_by :remote_chrome # ,options: { timeout: 60 }
     Capybara.server_host = IPSocket.getaddress(Socket.gethostname)
     Capybara.server_port = 4444
     Capybara.app_host = "http://#{Capybara.server_host}:#{Capybara.server_port}"
     Capybara.ignore_hidden_elements = false
+    # https://github.com/teamcapybara/capybara#:~:text=Capybara.default_max_wait_time%20%3D%205
+    # CIのシステムテストがかなりの頻度でNet::ReadTimeout with #<TCPSocket:(closed)>エラーになる
+    # これはシステムテストがブラウザへの通信がタイムアウトしているためらしい
+    # capybaraはテストの書き方を提供する道具（visitなど）だが、その命令が終わるまでまつという時間を伸ばすことで変わるか
+    # 最大60秒まつ設定にして、どうなるか確認
+    Capybara.default_max_wait_time = 60
   end
 
   config.include FactoryBot::Syntax::Methods
