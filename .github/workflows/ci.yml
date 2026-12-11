@@ -296,3 +296,18 @@ jobs:
           path: ${{ github.workspace }}/tmp/screenshots
           # フォルダが空またはなくてもエラーにしない
           if-no-files-found: ignore
+      
+      # テストが失敗したときだけログを保存してあとでダウンロードできるようにする
+      - name: Keep logs from failed system tests
+        # ファイルを保存(アップロード)するための部品
+        uses: actions/upload-artifact@v7
+        # 「前の手順が失敗したときだけ」このステップを実行する
+        if: failure()
+        with:
+          # ダウンロードするときの名前
+          name: logs
+          # ログを保存するファイル。github.workspace はコードを取ってきた場所(GitHubが自動で用意)
+          # テストのログは、毎回log/test.logに書き込まれている。それをgithubも取りに行くように設定している
+          path: ${{ github.workspace }}/log/test.log
+          # ファイルが空またはなくてもエラーにしない
+          if-no-files-found: ignore
