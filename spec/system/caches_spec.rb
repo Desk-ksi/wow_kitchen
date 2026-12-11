@@ -9,7 +9,7 @@ RSpec.describe "Caches", type: :system do
     before { spoonacular_api_cache_stub }
     before { llm_mood_change_cache_stub }
     before { llm_translate_cache_stub }
-    before { spoonacular_api_id_cache_stub }
+    before { spoonacular_api_ids_cache_stub }
     let(:user) { FactoryBot.create(:user) }
     context "レシピ出力後の出力方法の確認" do
       it "レシピが3件出力され、出力後はキャッシュからデータを取得し、1時間経過後は再度IDでレシピを検索するか" do
