@@ -60,7 +60,7 @@ module SpoonacularApiCacheStub
             .with(query: hash_including({ "ids" => "663177" }))
             .to_return(status: 200,
             # 本物のレスポンスと同じ JSON の文字列にする
-            body: [stub_recipes_en[0]].to_json
+            body: [ stub_recipes_en[0] ].to_json
             )
   end
   # recipes#showで存在しないレシピIDから出力を得ようとしたときのSpoonacularAPIのスタブ

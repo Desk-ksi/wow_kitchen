@@ -39,7 +39,7 @@ RSpec.describe "ShowCaches", type: :system do
         expect(page).to have_content("ムール貝のタイ風蒸し")
         expect(page).to have_content("ムール貝を洗い、唐辛子とにんにくと一緒に加熱します。")
         expect(a_request(:get, "https://api.spoonacular.com/recipes/informationBulk")
-        .with(query: hash_including({ "ids" => "663177" }))).to have_been_made.once      
+        .with(query: hash_including({ "ids" => "663177" }))).to have_been_made.once
       end
 
       it "レシピ詳細のURLにAPIにないIDを直接入力したら一覧画面が表示されるか" do
@@ -60,7 +60,7 @@ RSpec.describe "ShowCaches", type: :system do
         expect(page).to have_css(".wk-card", count: 3)
         # APIを読んだけど、見つからなかったから一覧に遷移したことを確認するためにAPIを1回読んだか確認
         expect(a_request(:get, "https://api.spoonacular.com/recipes/informationBulk")
-        .with(query: hash_including({ "ids" => "9932419234175123487" }))).to have_been_made.once    
+        .with(query: hash_including({ "ids" => "9932419234175123487" }))).to have_been_made.once
       end
     end
   end
