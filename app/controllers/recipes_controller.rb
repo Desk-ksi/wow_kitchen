@@ -68,7 +68,7 @@ class RecipesController < ApplicationController
     if @use_result.nil?
       # ここから下は詳細ページでキャッシュ切れになったときに、params[:id]を使って、SpoonacularAPIを呼び出す
       # recipes#indexのように最大３件取得しようかとも思ったが、showまできて1時間経過は、このレシピを作ると決めた人とも思う。ということはrecipes#indexにもどることも少ないと思うし、1件取得のほうが早いと思う。
-      params_id = [params[:id]]
+      params_id = [ params[:id] ]
       instance = SpoonacularApiId.new()
       spoonacular_api_result = instance.spoonacular_api_get(params_id)
 
