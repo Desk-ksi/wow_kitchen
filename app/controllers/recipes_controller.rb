@@ -72,14 +72,19 @@ class RecipesController < ApplicationController
       instance = SpoonacularApiId.new()
       spoonacular_api_result = instance.spoonacular_api_get(params_id)
 
-      # 取得したデータを必要なものだけにして、日本語に翻訳
-      instance_translate = LlmTranslate.new()
-      @use_result = instance_translate.llm_translate(spoonacular_api_result)
-      # 出力は配列で出てくる。でもshowのviewsに必要なのは、ハッシュのデータ。配列は1つしかデータが入っていないため、0で取り出す
-      @use_result = @use_result[0]
+      # spoonacularAPIにエラーがあった場合やURLに直接レシピのIDを書いて、存在しないIDを入力された場合。存在しない場合は、{"results" => []} から配列を持つから、empty?でtrueになる
+      if spoonacular_api_result["results"].empty?
+        redirect_to recipes_path, danger: "レシピが見つかりませんでした。一覧から選び直してください"
+      else
+        # 取得したデータを必要なものだけにして、日本語に翻訳
+        instance_translate = LlmTranslate.new()
+        @use_result = instance_translate.llm_translate(spoonacular_api_result)
+        # 出力は配列で出てくる。でもshowのviewsに必要なのは、ハッシュのデータ。配列は1つしかデータが入っていないため、0で取り出す
+        @use_result = @use_result[0]
 
-      # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
-      Rails.cache.write(params[:id], @use_result, expires_in: 1.hour)
+        # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
+        Rails.cache.write(params[:id], @use_result, expires_in: 1.hour)
+      end
     end
   end
 end
