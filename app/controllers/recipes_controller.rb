@@ -88,5 +88,7 @@ class RecipesController < ApplicationController
     end
   end
 
-  def show_japanese;end
+  def show_japanese
+    @use_result = Rails.cache.read(params[:id])
+  end
 end
