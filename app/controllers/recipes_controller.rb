@@ -87,4 +87,6 @@ class RecipesController < ApplicationController
       end
     end
   end
+
+  def show_japanese;end
 end
