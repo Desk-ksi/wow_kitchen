@@ -46,7 +46,7 @@ class ApplicationController < ActionController::Base
     Rails.logger.error("#{e.message}")
     Rails.logger.error("#{e.class}")
   end
-    
+
   protected
 
   def configure_permitted_parameters
