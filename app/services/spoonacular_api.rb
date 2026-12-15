@@ -14,7 +14,10 @@ class SpoonacularApi
       params: spoonacular_api_params,
       # https://spoonacular.com/food-api/docs#Authentication
       headers: { 'Content-Type': "application/json", "x-api-key": "#{Rails.application.credentials.dig(:spoonacular, :api_key)}" }
-    )
+    ) do |faraday|
+      # faradayでエラーを出すための設定も追加　https://lostisland.github.io/faraday/#/middleware/included/raising-errors
+      faraday.response :raise_error
+    end
     response_json = spoonacular.get("/recipes/complexSearch")
     # jsonをハッシュに変換するメソッド。JSON.parse()
     response = JSON.parse(response_json.body)
