@@ -1,5 +1,4 @@
 class LlmJapaneseChange
-
   PROMPT = <<~TEXT
   あなたは、日本人向けの海外レシピ検索アプリで「材料と調味料を、日本のスーパーで買えるものに置き換える」担当です。
   日本語に翻訳済みのレシピの、材料と手順のデータをJSON形式で受け取ります。日本では手に入りにくい材料や調味料を、日本のスーパーでよく売られている材料や調味料に置き換えてください。
@@ -69,4 +68,3 @@ class LlmJapaneseChange
     use_result_change_japanese
   end
 end
-
