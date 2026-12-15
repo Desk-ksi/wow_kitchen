@@ -11,7 +11,10 @@ class SpoonacularApiId
       params: spoonacular_api_ids_params,
       # https://spoonacular.com/food-api/docs#Authentication
       headers: { 'Content-Type': "application/json", "x-api-key": "#{Rails.application.credentials.dig(:spoonacular, :api_key)}" }
-    )
+    ) do |faraday|
+      # faradayでエラーを出すための設定も追加　https://lostisland.github.io/faraday/#/middleware/included/raising-errors
+      faraday.response :raise_error
+    end
     response_json = spoonacular.get("/recipes/informationBulk")
     # idsで調べたときの出力は各レシピデータが配列で入っているだけ（[0], [1], [2]）
     # spoonacular_apiの時は、{"results" => [[0], [1], [2]]}というハッシュの中にレシピデータが入っていた
