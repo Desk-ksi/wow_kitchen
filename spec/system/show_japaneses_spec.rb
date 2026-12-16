@@ -52,7 +52,7 @@ RSpec.describe "ShowJapaneses", type: :system do
       expect(page).to have_current_path(show_japanese_recipe_path("663177"))
       # 置き換えLLMにリクエストしたのが、１回か確認
       expect(a_request(:post, "https://api.anthropic.com/v1/messages")
-      .with(body: hash_including({ system: /「材料と調味料を、日本のスーパーで買えるものに置き換える」担当です。/}))).to have_been_made.once
+      .with(body: hash_including({ system: /「材料と調味料を、日本のスーパーで買えるものに置き換える」担当です。/ }))).to have_been_made.once
       click_on "元のレシピに戻る"
       expect(page).to have_current_path(recipe_path("663177"))
       # ここが本番。もしもキャッシュから読み込まれていなかったら、リクエストの回数が増えて、テストが通らない
@@ -62,7 +62,7 @@ RSpec.describe "ShowJapaneses", type: :system do
       expect(page).to have_current_path(show_japanese_recipe_path("663177"))
       # ここが本番。もしもキャッシュから読み込まれていなかったら、リクエストの回数が増えて、テストが通らない
       expect(a_request(:post, "https://api.anthropic.com/v1/messages")
-      .with(body: hash_including({ system: /「材料と調味料を、日本のスーパーで買えるものに置き換える」担当です。/}))).to have_been_made.once
+      .with(body: hash_including({ system: /「材料と調味料を、日本のスーパーで買えるものに置き換える」担当です。/ }))).to have_been_made.once
     end
   end
 end
