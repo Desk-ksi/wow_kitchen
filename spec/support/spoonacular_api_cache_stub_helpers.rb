@@ -43,13 +43,34 @@ module SpoonacularApiCacheStub
             )
   end
 
-  def spoonacular_api_id_cache_stub
+  # recipes#indexで使う、3件のレシピIDから出力するSpoonacularAPIのスタブ
+  def spoonacular_api_ids_cache_stub
     # getリクエストにqueryを追加して、追加するqueryは部分一致してたらリクエストがいくようになっている（hash_including）
     WebMock.stub_request(:get, "https://api.spoonacular.com/recipes/informationBulk")
             .with(query: hash_including({ "ids" => "663177,663113,645474" }))
             .to_return(status: 200,
-            # レスポンスに配列は入れられないため、jsonに変換する
+            # 本物のレスポンスと同じ JSON の文字列にする
             body: stub_recipes_en.to_json
+            )
+  end
+  # recipes#showで使う、1件のレシピIDから出力するSpoonacularAPIのスタブ
+  def spoonacular_api_id_cache_stub
+    # getリクエストにqueryを追加して、追加するqueryは部分一致してたらリクエストがいくようになっている（hash_including）
+    WebMock.stub_request(:get, "https://api.spoonacular.com/recipes/informationBulk")
+            .with(query: hash_including({ "ids" => "663177" }))
+            .to_return(status: 200,
+            # 本物のレスポンスと同じ JSON の文字列にする
+            body: [ stub_recipes_en[0] ].to_json
+            )
+  end
+  # recipes#showで存在しないレシピIDから出力を得ようとしたときのSpoonacularAPIのスタブ
+  def spoonacular_api_id_false_stub
+    # getリクエストにqueryを追加して、追加するqueryは部分一致してたらリクエストがいくようになっている（hash_including）
+    WebMock.stub_request(:get, "https://api.spoonacular.com/recipes/informationBulk")
+            .with(query: hash_including({ "ids" => "9932419234175123487" }))
+            .to_return(status: 200,
+            # 本物のレスポンスと同じ JSON の文字列にする
+            body: [].to_json
             )
   end
 

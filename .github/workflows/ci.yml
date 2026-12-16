@@ -216,6 +216,13 @@ jobs:
         # 4444番ポートを最初使うようにしていたが、rails_helper.rbでcapybaraが4444番を使うようにしていたため、重複していた
         ports:
           - 4443:4444
+        # 何度もCIが止まる。ログを見ていると、途中からピッタリログがとまる。これはchromeが固まっているんではないかと推察。
+        # options: に書いたものは、GitHub Actions が Chrome のコンテナを作るとき（docker create）に、そのまま付け足される
+        # --shm-size=2g は、「このコンテナの共有メモリ（/dev/shm）を2GB（デフォルトは64MB）にする」という指示
+        # Chrome は、中で「ページを描く係」「全体を管理する係」など、いくつものプロセスに分かれて動いている
+        # その係どうしが、画像やページのデータを受け渡すときに使う「作業台」が、共有メモリ
+        # 作業台が狭いと、大きな画像などを受け渡せず、タブが固まったり落ちたりする
+        options: --shm-size=2g
 
       # Redis(今は使っていないのでコメントアウト)
       # redis:
@@ -295,4 +302,19 @@ jobs:
           # 保存するフォルダ。github.workspace はコードを取ってきた場所(GitHubが自動で用意)
           path: ${{ github.workspace }}/tmp/screenshots
           # フォルダが空またはなくてもエラーにしない
+          if-no-files-found: ignore
+      
+      # テストが失敗したときだけログを保存してあとでダウンロードできるようにする
+      - name: Keep logs from failed system tests
+        # ファイルを保存(アップロード)するための部品
+        uses: actions/upload-artifact@v7
+        # 「前の手順が失敗したときだけ」このステップを実行する
+        if: failure()
+        with:
+          # ダウンロードするときの名前
+          name: logs
+          # ログを保存するファイル。github.workspace はコードを取ってきた場所(GitHubが自動で用意)
+          # テストのログは、毎回log/test.logに書き込まれている。それをgithubも取りに行くように設定している
+          path: ${{ github.workspace }}/log/test.log
+          # ファイルが空またはなくてもエラーにしない
           if-no-files-found: ignore
