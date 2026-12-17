@@ -1,48 +1,55 @@
 <main>
-  <section class="top-hero">
+  <section class="hero-market-section">
     <div class="container">
       <div class="row align-items-center g-4 g-lg-5">
         <!-- 左:キャッチコピーと気分入力 -->
         <div class="col-lg-6 order-2 order-lg-1">
-          <div class="wk-tag">
+          <div class="tag-market-mood">
             <i class="bi bi-geo-alt-fill"></i>GLOBAL HOME COOKING
           </div>
-          <h1 class="top-hero-title">
-            今日の食卓は<br><span class="wk-marker">海外の気分！</span>
+          <h1 class="hero-title-market">
+            今日の食卓は<br><span class="marker-highlight">海外の気分！</span>
           </h1>
-          <p class="top-hero-lead">食べたいものの雰囲気を伝えて海外の料理を楽しもう！</p>
-          <p class="top-hero-catch">
-            <i class="bi bi-megaphone-fill text-warning"></i>Wow！な料理で日常にWow！を
+          <p class="hero-subtext-market">
+            <span class="hero-subtext-weak">今日はいつもと違う食卓にしたい...</span>
+            <span class="hero-subtext-weak">海外の料理を食べてみたいけど...そんなときは</span>
+            <span class="hero-subtext-strong"><span class="marker-highlight">あなたがどんなものを食べたいか気分で検索！</span></span>
+            <span class="hero-subtext-ai">AIがあなたの気分に合わせたレシピを海外のサイトから探してきます！</span>
           </p>
-          <div class="top-search-box">
+          <div class="market-search-box">
             <%= form_with url: searches_path, data: { turbo: false } do |form| %>
-              <div class="top-search-label">
+              <div class="market-label-row">
                 <%= form.label :mood do %>
                   <i class="bi bi-pencil-square text-danger me-1"></i>今日は何が食べたい？
                 <% end %>
-                <span class="text-muted small">200文字以内</span>
+                <span class="text-muted fw-bold small">200文字以内</span>
               </div>
               <%= form.text_area :mood,
-                    class: "form-control top-textarea mb-3",
+                    class: "form-control market-textarea mb-3",
                     rows: 3,
                     placeholder: "例：コストコの塊肉をカロリー爆上げで食べたい" %>
               <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
-                <%= link_to new_user_registration_path, class: "top-register-link" do %>
-                  <i class="bi bi-airplane-fill"></i> ユーザー登録して海外の料理を楽しもう！
+                <%= link_to new_user_registration_path, class: "market-register-link" do %>
+                  <!-- <i class="bi bi-airplane-fill"></i> ユーザー登録して海外の料理を楽しもう！ -->
+                  <i class="bi bi-airplane-fill"></i> ユーザー登録はこちら<br>今ならユーザー登録不要！
                 <% end %>
-                <%= form.button class: "wk-btn wk-btn-primary" do %>
+                <%= form.button class: "btn btn-market-submit" do %>
                   検索！<i class="bi bi-search"></i>
                 <% end %>
               </div>
             <% end %>
           </div>
         </div>
-        <!-- 右:メインビジュアル -->
+        <!-- 右:キャッチとメインビジュアル -->
         <div class="col-lg-6 order-1 order-lg-2">
-          <div class="top-poster">
-            <%= image_tag "wow_kitchen_top.jpeg", alt: "世界の屋台グルメ" %>
-            <span class="top-sticker top-sticker-1"><i class="bi bi-fire text-danger"></i>COOK THE WORLD</span>
-            <span class="top-sticker top-sticker-2"><i class="bi bi-translate me-1"></i>海外レシピを日本語で</span>
+          <div class="hero-catch-banner">
+            <i class="bi bi-megaphone-fill"></i><span>Wow！な料理で日常にWow！を</span>
+          </div>
+          <p class="hero-subcatch">海外に行かなくても食事で海外気分！</p>
+          <div class="hero-poster-frame">
+            <%= image_tag "wow_kitchen_top.jpeg", alt: "世界の屋台グルメ", class: "hero-poster-img" %>
+            <span class="sticker-float sticker-street"><i class="bi bi-fire text-danger"></i>COOK THE WORLD</span>
+            <span class="sticker-float sticker-fresh"><i class="bi bi-translate me-1"></i>海外レシピを日本語で</span>
           </div>
         </div>
       </div>
