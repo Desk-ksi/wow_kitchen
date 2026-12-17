@@ -20,6 +20,7 @@ class SpoonacularApi
     end
     response_json = spoonacular.get("/recipes/complexSearch")
     # jsonをハッシュに変換するメソッド。JSON.parse()
+    # jsonだと文字列みたいなものだから、メソッドなどが使えないから、ここで一旦ハッシュにしている
     response = JSON.parse(response_json.body)
   end
 end
