@@ -12,8 +12,7 @@ class RecipesController < ApplicationController
       if @use_result.include?(nil)
         # ここから下はキャッシュには残っていない（1時間以上経過）だけど、sessionにレシピIDは残っているパターン
         # セッションに残っているIDをもとにレシピデータを取得
-        instance = SpoonacularApiId.new()
-        @spoonacular_api_result = instance.spoonacular_api_get(session[:use_result_id])
+        @spoonacular_api_result = spoonacular_api_id_get(session[:use_result_id])
 
         # 取得したデータを必要なものだけにして、日本語に翻訳
         instance_translate = LlmTranslate.new()
@@ -66,11 +65,10 @@ class RecipesController < ApplicationController
   def show
     @use_result = Rails.cache.read(params[:id])
     if @use_result.nil?
-      # ここから下は詳細ページでキャッシュ切れになったときに、params[:id]を使って、SpoonacularAPIを呼び出す
+      # ここから下は詳細ページでキャッシュ切れになったときに、params[:id]を使って、SpoonacularAPIを呼び出す。配列にしているのはAPIが受け取る形が配列の中の文字列だから
       # recipes#indexのように最大３件取得しようかとも思ったが、showまできて1時間経過は、このレシピを作ると決めた人とも思う。ということはrecipes#indexにもどることも少ないと思うし、1件取得のほうが早いと思う。
       params_id = [ params[:id] ]
-      instance = SpoonacularApiId.new()
-      spoonacular_api_result = instance.spoonacular_api_get(params_id)
+      spoonacular_api_result =spoonacular_api_id_get(params_id)
 
       # spoonacularAPIにエラーがあった場合やURLに直接レシピのIDを書いて、存在しないIDを入力された場合。存在しない場合は、{"results" => []} から配列を持つから、empty?でtrueになる
       if spoonacular_api_result["results"].empty?
@@ -95,11 +93,10 @@ class RecipesController < ApplicationController
       # 変換後のデータなければ、変換前のデータを取得して、変換する。変換前さえもなければ、レシピ取得から始める
       use_result = Rails.cache.read(params[:id])
       if use_result.nil?
-        # ここから下は詳細ページでキャッシュ切れになったときに、params[:id]を使って、SpoonacularAPIを呼び出す
+        # ここから下は詳細ページでキャッシュ切れになったときに、params[:id]を使って、SpoonacularAPIを呼び出す。配列にしているのはAPIが受け取る形が配列の中の文字列だから
         # recipes#indexのように最大３件取得しようかとも思ったが、showまできて1時間経過は、このレシピを作ると決めた人とも思う。ということはrecipes#indexにもどることも少ないと思うし、1件取得のほうが早いと思う。
         params_id = [ params[:id] ]
-        instance = SpoonacularApiId.new()
-        spoonacular_api_result = instance.spoonacular_api_get(params_id)
+        spoonacular_api_result =spoonacular_api_id_get(params_id)
 
         # spoonacularAPIにエラーがあった場合やURLに直接レシピのIDを書いて、存在しないIDを入力された場合。存在しない場合は、{"results" => []} から配列を持つから、empty?でtrueになる
         if spoonacular_api_result["results"].empty?
@@ -121,5 +118,12 @@ class RecipesController < ApplicationController
       # レシピのidをkeyにして、レシピのデータをキャッシュに保存する(1時間制限)
       Rails.cache.write(params[:id] + "_ja", @use_result, expires_in: 1.hour)
     end
+  end
+
+  private
+
+  def spoonacular_api_id_get(ids)
+    instance = SpoonacularApiId.new()
+    instance.spoonacular_api_get(ids)
   end
 end
