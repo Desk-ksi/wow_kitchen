@@ -291,38 +291,122 @@ main {
    ========================================================== */
 
 /* ---------- ヒーロー ---------- */
-.top-hero {
+.hero-market-section {
+  position: relative;
   padding: 2.5rem 0 3.5rem;
 }
 
-.top-hero-title {
-  margin-bottom: 0.75rem;
-  font-size: clamp(2rem, 4.2vw, 3.3rem);
-  font-weight: 900;
-  line-height: 1.25;
+/* 左上のタグ */
+.tag-market-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.9rem;
+  background-color: var(--wk-teal);
+  color: #FFFFFF;
+  border: var(--wk-border);
+  border-radius: 20px;
+  box-shadow: 3px 3px 0 var(--wk-navy);
+  font-family: var(--wk-font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  transform: rotate(-2deg);
 }
 
-.top-hero-lead {
+.hero-title-market {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* 見出し・リード文の蛍光ペン風マーカー */
+.marker-highlight {
+  padding: 0 4px;
+  background: linear-gradient(transparent 60%, var(--wk-yellow) 60%);
+}
+
+/* リード文の入れ物 */
+.hero-subtext-market {
   margin-bottom: 0.5rem;
   color: var(--wk-text-sub);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 500;
 }
 
-.top-hero-catch {
+/* 1〜2行目:悩み(控えめ) */
+.hero-subtext-weak {
+  display: block;
+  color: #6C757D;
+  font-size: 0.875em;
+  line-height: 1.45;
+}
+
+.hero-subtext-weak:last-of-type {
+  margin-bottom: 0.25rem;
+}
+
+/* 3行目:気分で検索!(太字。マーカーは中の span に .marker-highlight) */
+.hero-subtext-strong {
+  display: block;
+  color: var(--wk-navy);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* 4行目:AIが探してきます!(ティール) */
+.hero-subtext-ai {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--wk-teal);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* ---------- 右側:画像の上のキャッチ ---------- */
+/* 「Wow!な料理で日常にWow!を」の黄色い帯 */
+.hero-catch-banner {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 1.5rem;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+  padding: 0.7rem 1.15rem;
+  background-color: var(--wk-yellow);
+  color: var(--wk-navy);
+  border: 3px solid var(--wk-navy);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--wk-navy);
+  font-family: var(--wk-font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 900;
+  line-height: 1.3;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+.hero-catch-banner i {
+  color: var(--bs-danger);
+}
+
+/* 「海外に行かなくても食事で海外気分!」 */
+.hero-subcatch {
+  margin-bottom: 1rem;
   color: var(--wk-orange);
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: underline var(--wk-yellow) 3px;
+  text-underline-offset: 4px;
 }
 
 /* ---------- ヒーロー画像(ポスター風) ---------- */
-.top-poster {
+.hero-poster-frame {
   position: relative;
   overflow: hidden;
+  background-color: #FFFFFF;
   border: 3px solid var(--wk-navy);
   border-radius: 22px;
   box-shadow: 8px 8px 0 var(--wk-navy);
@@ -330,89 +414,128 @@ main {
   transition: transform 0.3s ease;
 }
 
-.top-poster:hover {
+.hero-poster-frame:hover {
   transform: rotate(0deg) scale(1.01);
 }
 
-.top-poster img {
+.hero-poster-img {
   display: block;
   width: 100%;
-  min-height: 320px;
-  max-height: 460px;
+  height: 100%;
+  min-height: 340px;
+  max-height: 480px;
   object-fit: cover;
 }
 
-.top-sticker {
+.sticker-float {
   position: absolute;
   z-index: 5;
-  padding: 6px 12px;
   border: var(--wk-border);
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
-  font-size: 0.82rem;
   font-weight: 800;
 }
 
-.top-sticker-1 {
+.sticker-street {
   top: 16px;
   left: 16px;
+  padding: 6px 12px;
   background-color: var(--wk-yellow);
-  border-radius: 999px;
+  color: var(--wk-navy);
+  border-radius: 30px;
+  font-size: 0.8rem;
   transform: rotate(-6deg);
 }
 
-.top-sticker-2 {
-  right: 18px;
-  bottom: 18px;
+.sticker-fresh {
+  right: 20px;
+  bottom: 20px;
+  padding: 8px 14px;
   background-color: #FFFFFF;
   color: var(--wk-orange);
   border-radius: 12px;
+  font-size: 0.88rem;
   transform: rotate(3deg);
 }
 
 /* ---------- 気分入力フォーム ---------- */
-.top-search-box {
-  padding: 1.5rem;
+.market-search-box {
+  position: relative;
+  margin: 1rem 0;
+  padding: 1.6rem;
   background-color: #FFFFFF;
   border: 3px solid var(--wk-navy);
   border-radius: 20px;
   box-shadow: var(--wk-shadow-lg);
 }
 
-.top-search-label {
+.market-label-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 0.6rem;
+  font-size: 0.95rem;
   font-weight: 800;
 }
 
-.top-textarea {
-  padding: 0.9rem 1rem;
+.market-textarea {
+  padding: 0.9rem 1.1rem;
   background-color: #FFFDF5;
+  color: var(--wk-navy);
   border: var(--wk-border);
   border-radius: 14px;
   font-size: 1rem;
+  font-weight: 500;
   resize: none;
 }
 
-.top-textarea:focus {
+.market-textarea:focus {
   background-color: #FFFFFF;
   border-color: var(--wk-orange);
   box-shadow: 0 0 0 4px rgba(240, 90, 40, 0.15);
+  outline: none;
 }
 
-.top-register-link {
+.btn-market-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0.85rem 1.6rem;
+  background-color: var(--wk-orange);
+  color: #FFFFFF;
+  border: var(--wk-border);
+  border-radius: 14px;
+  box-shadow: var(--wk-shadow);
+  font-size: 1.05rem;
+  font-weight: 800;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-market-submit:hover {
+  transform: translate(-2px, -2px);
+  background-color: var(--wk-orange-dark);
+  color: #FFFFFF;
+  box-shadow: var(--wk-shadow-lg);
+}
+
+/* 「ユーザー登録なしで、今すぐ使えます!」 */
+.market-register-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--wk-teal);
   font-size: 0.92rem;
   font-weight: 800;
+  text-decoration: underline;
   text-decoration-thickness: 2px;
 }
 
-.top-register-link:hover {
+.market-register-link:hover {
   color: #00695C;
 }
 
-/* ---------- みんなのWow!(投稿一覧) ---------- */
+/* ---------- みんなのWow!(投稿一覧) ※MVP後の機能・今のまま ---------- */
 .top-posts {
   padding: 3rem 0;
   background-color: #F8F5EE;
@@ -439,15 +562,15 @@ main {
 
 /* ---------- スマホ ---------- */
 @media (max-width: 575.98px) {
-  .top-hero {
+  .hero-market-section {
     padding: 1.5rem 0 2rem;
   }
 
-  .top-search-box {
-    padding: 1.1rem;
+  .market-search-box {
+    padding: 1.2rem;
   }
 
-  .top-search-box .wk-btn {
+  .btn-market-submit {
     width: 100%;
   }
 }

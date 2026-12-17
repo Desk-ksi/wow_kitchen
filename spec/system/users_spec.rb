@@ -5,7 +5,7 @@ RSpec.describe "Users", type: :system do
     context "ページ遷移確認" do
       it "トップページからユーザー登録画面へのアクセスが成功するか" do
         visit root_path
-        find(".top-register-link").click
+        find(".market-register-link").click
         expect(current_path).to eq new_user_registration_path
         expect(page).to have_selector("#user_nickname")
         expect(page).to have_selector("#user_email")
