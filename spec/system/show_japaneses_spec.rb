@@ -14,7 +14,7 @@ RSpec.describe "ShowJapaneses", type: :system do
     it "レシピ詳細の材料、調味料が変換されているか" do
       login(user)
       fill_in "mood", with: "東南アジアの激辛料理"
-      find(".wk-btn-primary").click
+      find(".btn-market-submit").click
       expect(page).to have_current_path(recipes_path)
       click_link "レシピ詳細", href: "/recipes/663177"
       expect(page).to have_current_path(recipe_path("663177"))
@@ -28,8 +28,10 @@ RSpec.describe "ShowJapaneses", type: :system do
     it "レシピ変換後からレシピ詳細に戻って、元のレシピが見れるか" do
       login(user)
       fill_in "mood", with: "東南アジアの激辛料理"
-      find(".wk-btn-primary").click
+      find(".btn-market-submit").click
+      expect(page).to have_current_path(recipes_path)
       click_link "レシピ詳細", href: "/recipes/663177"
+      expect(page).to have_current_path(recipe_path("663177"))
       click_on "日本によくある材料や調味料に変換する"
       click_on "元のレシピに戻る"
       expect(page).to have_current_path(recipe_path("663177"))
@@ -41,7 +43,8 @@ RSpec.describe "ShowJapaneses", type: :system do
     it "レシピ変換後からレシピ詳細に戻って、さらにレシピ変換後に戻る。キャッシュから出力されているか" do
       login(user)
       fill_in "mood", with: "東南アジアの激辛料理"
-      find(".wk-btn-primary").click
+      find(".btn-market-submit").click
+      expect(page).to have_current_path(recipes_path)
       click_link "レシピ詳細", href: "/recipes/663177"
       expect(page).to have_current_path(recipe_path("663177"))
       # 一応翻訳は一回しか呼んでいないか確認
