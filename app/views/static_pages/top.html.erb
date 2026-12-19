@@ -26,8 +26,10 @@
               </div>
               <%= form.text_area :mood,
                     class: "form-control market-textarea mb-3",
+                    maxlength: "200",
                     rows: 3,
-                    placeholder: "例：コストコの塊肉をカロリー爆上げで食べたい" %>
+                    placeholder: "例：コストコの塊肉をカロリー爆上げで食べたい
+ここに検索条件を入力して「検索！🔍」ボタンを押しましょう！" %>
               <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
                 <%= link_to new_user_registration_path, class: "market-register-link" do %>
                   <!-- <i class="bi bi-airplane-fill"></i> ユーザー登録して海外の料理を楽しもう！ -->
