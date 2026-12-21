@@ -19,21 +19,23 @@
           <div class="market-search-box">
             <%= form_with url: searches_path, data: { turbo: false } do |form| %>
               <div class="market-label-row">
-                <%= form.label :mood do %>
-                  <i class="bi bi-pencil-square text-danger me-1"></i>今日は何が食べたい？
+                <%= form.label :mood, id: "today-your-mood" do %>
+                  <i class="bi bi-pencil-square text-danger me-1"></i>今日は何が食べたい？　⭐️必須
                 <% end %>
-                <span class="text-muted fw-bold small">200文字以内</span>
+                <span class="text-muted fw-bold small" id="text-limit-200">200文字以内</span>
               </div>
               <%= form.text_area :mood,
                     class: "form-control market-textarea mb-3",
+                    maxlength: "200",
                     rows: 3,
-                    placeholder: "例：コストコの塊肉をカロリー爆上げで食べたい" %>
+                    placeholder: "例：コストコの塊肉でカロリー爆上げ料理
+検索条件を入力して「検索！🔍」を押しましょう！検索には1分程度かかります" %>
               <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
                 <%= link_to new_user_registration_path, class: "market-register-link" do %>
                   <!-- <i class="bi bi-airplane-fill"></i> ユーザー登録して海外の料理を楽しもう！ -->
                   <i class="bi bi-airplane-fill"></i> ユーザー登録はこちら<br>今ならユーザー登録不要！
                 <% end %>
-                <%= form.button class: "btn btn-market-submit" do %>
+                <%= form.button class: "btn btn-market-submit", id: "search-button" do %>
                   検索！<i class="bi bi-search"></i>
                 <% end %>
               </div>

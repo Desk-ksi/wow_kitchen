@@ -73,7 +73,7 @@
         <% end %>
       <% else %>
         <p class="show-convert-hint">近所のスーパーで買える材料を提案します</p>
-        <%= link_to show_japanese_recipe_path(@use_result["id"]), class: "wk-btn show-convert-btn" do %>
+        <%= link_to show_japanese_recipe_path(@use_result["id"]), class: "wk-btn show-convert-btn", id: "recipe-japanese-change-button" do %>
           <i class="bi bi-magic"></i>日本によくある材料や調味料に変換する
         <% end %>
       <% end %>
