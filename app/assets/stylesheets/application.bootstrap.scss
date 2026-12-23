@@ -678,22 +678,25 @@ main {
     "photo"
     "side"
     "steps"
+    "record"
     "meta";
   gap: 1.5rem;
 }
 
-.show-photo { grid-area: photo; }
-.show-side  { grid-area: side; }
-.show-steps { grid-area: steps; }
-.show-meta  { grid-area: meta; }
+.show-photo  { grid-area: photo; }
+.show-side   { grid-area: side; }
+.show-steps  { grid-area: steps; }
+.show-record { grid-area: record; }
+.show-meta   { grid-area: meta; }
 
 @media (min-width: 992px) {
   .show-layout {
     grid-template-columns: 2fr 1fr;
     grid-template-areas:
-      "photo side"
-      "steps side"
-      "meta  side";
+      "photo  side"
+      "steps  side"
+      "record side"
+      "meta   side";
     align-items: start;
   }
 
@@ -702,7 +705,6 @@ main {
     top: 90px;
   }
 }
-
 /* ---------- 写真 ---------- */
 .show-photo {
   position: relative;
@@ -891,6 +893,23 @@ main {
 .show-step p {
   margin-bottom: 0;
   font-size: 0.95rem;
+}
+
+/* ---------- 作った記録ボタン ---------- */
+.show-record {
+  text-align: center;
+}
+
+.show-record-btn {
+  width: 100%;
+  min-height: 52px;
+  box-shadow: var(--wk-shadow);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.show-record-btn:hover {
+  box-shadow: var(--wk-shadow-lg);
 }
 
 /* ---------- 出典・注意書き・クレジット ---------- */
