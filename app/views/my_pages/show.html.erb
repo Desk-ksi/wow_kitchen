@@ -1,0 +1,7 @@
+<p><%= @user.nickname %></p>
+<p><%= @user.email %></p>
+<% @my_data.each do | data | %>
+  <p><%= data.recipe_id %></p>
+  <p><%= data.recipe_title%></p>
+  <p><%= data.score %></p>
+<% end %>
