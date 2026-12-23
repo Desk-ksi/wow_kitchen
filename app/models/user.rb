@@ -7,4 +7,6 @@ class User < ApplicationRecord
   # 使うときにはカラムを追加する必要があることを覚えておく（20261122153729_devise_create_users.rb）でコメントアウトになっているのを確認
   # :recoverable, :rememberable,
   validates :nickname, presence: true
+
+  has_many :cooking_records, dependent: :destroy
 end
