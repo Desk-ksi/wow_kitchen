@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_22_153729) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_140031) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "cooking_records", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.integer "recipe_id", null: false
+    t.string "recipe_title", null: false
+    t.string "recipe_image"
+    t.integer "score", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_cooking_records_on_user_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "nickname", default: "", null: false
@@ -22,4 +33,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_153729) do
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
   end
+
+  add_foreign_key "cooking_records", "users"
 end
