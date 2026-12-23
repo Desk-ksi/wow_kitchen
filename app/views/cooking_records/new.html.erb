@@ -1,3 +1,76 @@
-<p><%= @cooking_record["id"] %></p>
-<p><%= @cooking_record["title"] %></p>
-<p><%= @cooking_record["image"] %></p>
+<main class="container py-4 py-lg-5">
+  <div class="record-wrap">
+    <%= form_with model: @cooking_record, url: cooking_records_path do |f| %>
+
+      <!-- 1. 見出し -->
+      <div class="text-center mb-4">
+        <h2 class="record-title">
+          このレシピの<span class="wk-marker">あなたの評価</span>は？
+        </h2>
+      </div>
+
+      <!-- 2. 5段階の評価 -->
+      <div class="mb-4">
+        <div class="record-rating" role="radiogroup" aria-label="レシピの評価">
+          <div class="record-rating-option">
+            <%= f.radio_button :score, 1 %>
+            <%# labelに渡す名前は、属性名とvalueを_でつないだもの（:score_1）。これで radio_button の id と labelの for がそろってlabelを押してもラジオボタンが選ばれることになる %>
+            <%= f.label :score_1, "★1", class: "record-rating-label" %>
+          </div>
+          <div class="record-rating-option">
+            <%= f.radio_button :score, 2 %>
+            <%= f.label :score_2, "★2", class: "record-rating-label" %>
+          </div>
+          <div class="record-rating-option">
+            <%= f.radio_button :score, 3 %>
+            <%= f.label :score_3, "★3", class: "record-rating-label" %>
+          </div>
+          <div class="record-rating-option">
+            <%= f.radio_button :score, 4 %>
+            <%= f.label :score_4, "★4", class: "record-rating-label" %>
+          </div>
+          <div class="record-rating-option">
+            <%= f.radio_button :score, 5 %>
+            <%= f.label :score_5, "★5", class: "record-rating-label" %>
+          </div>
+        </div>
+        <p class="record-rating-hint">当てはまる評価を選んでください</p>
+      </div>
+
+      <!-- 3. 記録するレシピの情報カード -->
+      <article class="record-card mb-4">
+        <div class="record-card-img">
+          <% if @recipe["image"].present? %>
+            <%= image_tag @recipe["image"], alt: "料理の画像" %>
+          <% end %>
+        </div>
+        <h3 class="record-card-title">料理名: <%= @recipe["title"] %></h3>
+        <p class="record-card-id">レシピID: <%= @recipe["id"] %></p>
+
+        <%# 次に実際にcreateに渡すために、imageもidもtitleもcooking_records#createにレシピの情報を渡さないといけない %>
+        <%# ただユーザーに書き換えられてもいけないため、隠しフィールドでviewsに入れておいて、送る時に一緒にcreateに渡るようにする %>
+        <%# それが、f.hidden。本当は開発者ツールで書き換えることはできる。ただ悪意のあるコードはrailsが防いでいるため、書き換えられたらユーザーの責任。でないと、またキャッシュから取得しようとしたときにAPIを呼ぶ可能性もある %>
+        <%# 参考 https://qiita.com/Taira0222/items/3667235eb79b3c0de704 %>
+        <%= f.hidden_field :recipe_image, value: @recipe["image"] %>
+        <%= f.hidden_field :recipe_id, value: @recipe["id"] %>
+        <%= f.hidden_field :recipe_title, value: @recipe["title"] %>
+      </article>
+
+      <!-- 4. ボタン -->
+      <div class="d-grid gap-3">
+        <%# フォームの送信といえばf.submitだが、あれは<input>タグを指定している。<input>タグはタグ内のvalueをボタンの文字にする %>
+        <%# ボタンの中にアイコンなどのHTMLを入れたい場合は、<input>タグではできないので、同じくフォームを送信できる f.button（<button>タグ）を使う %>
+        <%# <button>タグは開始タグと閉じタグの間に、アイコンや文字を自由に入れられる %>
+        <%= f.button class: "wk-btn wk-btn-primary record-btn record-submit-btn" do %>
+          <i class="bi bi-check-circle-fill"></i>記録する
+        <% end %>
+
+        <%= link_to recipe_path(@recipe["id"]), class: "wk-btn wk-btn-light record-btn" do %>
+          <i class="bi bi-arrow-left"></i>
+          <span>レシピに戻る</span>
+        <% end %>
+      </div>
+
+    <% end %>
+  </div>
+</main>
