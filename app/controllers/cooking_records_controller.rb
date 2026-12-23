@@ -20,4 +20,28 @@ class CookingRecordsController < ApplicationController
       end
     end
   end
+
+  def create
+    user = current_user
+    @cooking_record = user.cooking_records.new(cooking_record_params)
+    if @cooking_record.save
+      redirect_to my_page_path, success: "記録が完了しました"
+    else
+      flash.now[:danger] = "記録に失敗しました。再度試してください"
+      # renderはコントローラーに行くわけではない。直接指定したviewsを開く
+      # ということは指定したviewsで使用しているインスタンス変数があれば、renderを呼ぶメソッドの中で用意しておかないといけない
+      # 必要なのは@cooking_recordと@recipe
+      @recipe = Hash.new()
+      @recipe["id"] = cooking_record_params["recipe_id"]
+      @recipe["title"] = cooking_record_params["recipe_title"]
+      @recipe["image"] = cooking_record_params["recipe_image"]
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def cooking_record_params
+    params.require(:cooking_record).permit(:recipe_id, :recipe_title, :recipe_image, :score)
+  end
 end
