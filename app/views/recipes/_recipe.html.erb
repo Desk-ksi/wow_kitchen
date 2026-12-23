@@ -117,6 +117,10 @@
       </div>
     </section>
 
+    <!-- 作った記録に残すためのボタン -->
+    <%# new のパスには :id がないため、クエリパラメータ recipe_id でレシピのidを渡す（どの名前で何を渡すかを定義）。コントローラーでは params[:recipe_id] で受け取る %>
+    <%= link_to "料理を作ったらこのボタンを押しましょう", new_cooking_record_path(recipe_id: @use_result["id"]) %>
+
     <!-- 出典・注意書き・クレジット -->
     <div class="show-meta">
       <p class="mb-1">

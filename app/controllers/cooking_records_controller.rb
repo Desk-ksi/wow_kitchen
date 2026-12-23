@@ -1,10 +1,11 @@
 class CookingRecordsController < ApplicationController
   # ログイン必須なコントローラーのため、ログインしているか確認。ログインしていなかったら、ログイン画面に遷移するようになっている
   before_action :authenticate_user!
+  
   def new
-    @cooking_record = Rails.cache.read(params[:id])
+    @cooking_record = Rails.cache.read(params[:recipe_id])
     if @cooking_record.blank?
-      params_id = [ params[:id] ]
+      params_id = [ params[:recipe_id] ]
       instance_spoonacular_id = SpoonacularApiId.new()
       result = instance_spoonacular_id.spoonacular_api_get(params_id)
       if result["results"].empty?
@@ -13,7 +14,7 @@ class CookingRecordsController < ApplicationController
         instance_translate = LlmTranslate.new()
         cooking_record = instance_translate.llm_translate(result)
         @cooking_record = cooking_record[0]
-        Rails.cache.write(params[:id], @cooking_record, expires_in: 1.hour)
+        Rails.cache.write(params[:recipe_id], @cooking_record, expires_in: 1.hour)
       end
     end
   end
