@@ -42,6 +42,8 @@
         <div class="record-card-img">
           <% if @recipe["image"].present? %>
             <%= image_tag @recipe["image"], alt: "料理の画像" %>
+          <% else %>
+            <%= image_tag "image_wait.jpeg", alt: "Wow!kitchen", class: "not_image_default" %>
           <% end %>
         </div>
         <h3 class="record-card-title">料理名: <%= @recipe["title"] %></h3>
