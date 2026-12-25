@@ -22,6 +22,6 @@ class SpoonacularNilApiId
         Rails.cache.write(recipe_id, result_recipe, expires_in: 1.hour)
       end
     end
-    return result_recipe
+    result_recipe
   end
 end
