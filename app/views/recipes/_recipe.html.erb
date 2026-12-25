@@ -117,6 +117,18 @@
       </div>
     </section>
 
+    <!-- 作った記録に残すためのボタン -->
+    <%# new のパスには :id がないため、クエリパラメータ recipe_id でレシピのidを渡す（どの名前で何を渡すかを定義）。コントローラーでは params[:recipe_id] で受け取る %>
+    <div class="show-record">
+      <%= link_to new_cooking_record_path(recipe_id: @use_result["id"]), class: "wk-btn wk-btn-primary show-record-btn" do %>
+        <i class="bi bi-journal-check"></i>料理を作ったらこのボタンを押しましょう
+      <% end %>
+      <p class="show-convert-hint">
+        作った料理を記録しておけます<br>
+       この記録があると作った料理のことを投稿できます
+      </p>
+    </div>
+
     <!-- 出典・注意書き・クレジット -->
     <div class="show-meta">
       <p class="mb-1">

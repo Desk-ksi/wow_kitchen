@@ -678,22 +678,25 @@ main {
     "photo"
     "side"
     "steps"
+    "record"
     "meta";
   gap: 1.5rem;
 }
 
-.show-photo { grid-area: photo; }
-.show-side  { grid-area: side; }
-.show-steps { grid-area: steps; }
-.show-meta  { grid-area: meta; }
+.show-photo  { grid-area: photo; }
+.show-side   { grid-area: side; }
+.show-steps  { grid-area: steps; }
+.show-record { grid-area: record; }
+.show-meta   { grid-area: meta; }
 
 @media (min-width: 992px) {
   .show-layout {
     grid-template-columns: 2fr 1fr;
     grid-template-areas:
-      "photo side"
-      "steps side"
-      "meta  side";
+      "photo  side"
+      "steps  side"
+      "record side"
+      "meta   side";
     align-items: start;
   }
 
@@ -702,7 +705,6 @@ main {
     top: 90px;
   }
 }
-
 /* ---------- 写真 ---------- */
 .show-photo {
   position: relative;
@@ -893,6 +895,23 @@ main {
   font-size: 0.95rem;
 }
 
+/* ---------- 作った記録ボタン ---------- */
+.show-record {
+  text-align: center;
+}
+
+.show-record-btn {
+  width: 100%;
+  min-height: 52px;
+  box-shadow: var(--wk-shadow);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.show-record-btn:hover {
+  box-shadow: var(--wk-shadow-lg);
+}
+
 /* ---------- 出典・注意書き・クレジット ---------- */
 .show-meta {
   padding: 1.25rem 1.5rem;
@@ -917,6 +936,161 @@ main {
 
   .show-title {
     font-size: 1.3rem;
+  }
+}
+
+/* ==========================================================
+   cooking_records_new.css : 作った料理を記録するページ専用
+   ========================================================== */
+
+/* ページの幅(中央に最大600px) */
+.record-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 見出し(マーカーは .wk-marker を使う) */
+.record-title {
+  margin-bottom: 0;
+  font-family: var(--wk-font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+/* ---------- 5段階の評価 ---------- */
+.record-rating {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+}
+
+.record-rating-option {
+  position: relative;
+}
+
+/* ラジオボタン本体は隠して、ラベルをボタンに見せる */
+.record-rating-option input[type="radio"] {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.record-rating-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 0.5rem;
+  background-color: #FFFFFF;
+  border: var(--wk-border);
+  border-radius: 12px;
+  box-shadow: var(--wk-shadow-sm);
+  color: var(--wk-navy);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.record-rating-label:hover {
+  background-color: var(--wk-yellow-light);
+  transform: translateY(-1px);
+}
+
+/* 選んだ評価 */
+.record-rating-option input[type="radio"]:checked + .record-rating-label {
+  background-color: var(--wk-yellow);
+  box-shadow: var(--wk-shadow);
+  transform: translate(-1px, -1px);
+  font-weight: 800;
+}
+
+/* キーボード操作で選んでいる位置が見えるように */
+.record-rating-option input[type="radio"]:focus-visible + .record-rating-label {
+  outline: 3px solid var(--wk-orange);
+  outline-offset: 2px;
+}
+
+.record-rating-hint {
+  margin: 0.75rem 0 0;
+  color: var(--wk-text-sub);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---------- 記録するレシピの情報カード ---------- */
+.record-card {
+  padding: 1.25rem;
+  background-color: #FFFFFF;
+  border: var(--wk-border);
+  border-radius: 18px;
+  box-shadow: var(--wk-shadow);
+}
+
+.record-card-img {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  background-color: #F1F4F9;
+  border: var(--wk-border);
+  border-radius: 12px;
+}
+
+.record-card-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.record-card-title {
+  margin-bottom: 0.25rem;
+  font-family: var(--wk-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.record-card-id {
+  margin-bottom: 0;
+  color: var(--wk-text-sub);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* ---------- ボタン(色は .wk-btn-primary / .wk-btn-light) ---------- */
+.record-btn {
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+.record-submit-btn {
+  box-shadow: var(--wk-shadow);
+}
+
+.record-submit-btn:hover {
+  box-shadow: var(--wk-shadow-lg);
+}
+
+/* ---------- スマホ ---------- */
+@media (max-width: 575.98px) {
+  .record-rating {
+    gap: 0.5rem;
+  }
+
+  .record-rating-label {
+    padding: 0.75rem 0.25rem;
+    font-size: 0.9rem;
+  }
+
+  .record-card {
+    padding: 1rem;
+  }
+
+  .record-card-title {
+    font-size: 1.1rem;
   }
 }
 
