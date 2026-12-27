@@ -1,7 +1,69 @@
-<p><%= @user.nickname %></p>
-<p><%= @user.email %></p>
-<% @my_data.each do | data | %>
-  <p><%= data.recipe_id %></p>
-  <p><%= data.recipe_title%></p>
-  <p><%= data.score %></p>
-<% end %>
+<main class="container py-4 py-lg-5">
+  <!-- 1. ユーザー情報 -->
+  <section class="mypage-profile-card" aria-label="ユーザー情報">
+    <div class="mypage-avatar" aria-hidden="true">
+      <i class="bi bi-person-fill"></i>
+    </div>
+    <div class="mypage-user-info">
+      <h1 class="mypage-nickname"><%= @user.nickname %></h1>
+      <p class="mypage-email"><%= @user.email %></p>
+    </div>
+    <%= link_to "#", class: "wk-btn wk-btn-light mypage-edit-btn" do %>
+      <i class="bi bi-pencil" aria-hidden="true"></i>編集する
+    <% end %>
+  </section>
+
+  <!-- 2. 見出し -->
+  <h2 class="mypage-heading">
+    <span class="wk-marker">作った料理の記録</span>
+  </h2>
+
+  <% if @user.cooking_records.present? %>
+    <!-- 3. 記録のカード一覧 -->
+    <section class="row g-4" aria-label="作った料理の記録一覧">
+      <% @user.cooking_records.each do |record| %>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="wk-card">
+            <div class="wk-card-img">
+              <% if record.recipe_image.present? %>
+                <%= image_tag record.recipe_image, alt: "作った料理の画像" %>
+              <% else %>
+                <%= image_tag "image_wait.jpeg", alt: "Wow!kitchen", class: "not_image_default" %>
+              <% end %>
+            </div>
+            <div class="wk-card-body">
+              <h3 class="mypage-recipe-title"><%= record.recipe_title %></h3>
+              <div class="mypage-rating">
+                <span>評価 5つ星中<%= record.score %>つ</span>
+                <% record.score.times do %>
+                  <i class="bi bi-star-fill mypage-star-filled" aria-hidden="true"></i>
+                <% end %>
+                <% (5 - record.score).times do %>
+                  <i class="bi bi-star-fill mypage-star-empty" aria-hidden="true"></i>
+                <% end %>
+              </div>
+              <div class="mypage-date">
+                <i class="bi bi-calendar3" aria-hidden="true"></i>
+                <span><%= record.created_at.to_fs(:datetime_jp) %></span>
+              </div>
+              <div class="mypage-card-actions">
+                <%= link_to "レシピを見る", recipe_path(record.recipe_id), class: "wk-btn wk-btn-light" %>
+                <%= link_to "投稿する", "#", class: "wk-btn wk-btn-primary" %>
+              </div>
+            </div>
+          </article>
+        </div>
+      <% end %>
+    </section>
+    
+  <% else %>
+    <!-- 4. 記録が1件もないときの表示 -->
+    <section aria-label="作った料理の記録">
+      <div class="mypage-empty-card">
+        <p class="mypage-empty-title">まだ記録がありません</p>
+        <p class="mypage-empty-text">作った料理を記録すると、ここに表示されます</p>
+        <%= link_to "レシピを探す", root_path, class: "wk-btn wk-btn-primary" %>
+      </div>
+    </section>
+  <% end %>
+</main>

@@ -1116,6 +1116,174 @@ main {
 }
 
 /* ==========================================================
+   my_pages_show.css : マイページ専用
+   (カード・ボタン・マーカーは .wk-card / .wk-btn / .wk-marker を使う)
+   ========================================================== */
+
+/* ---------- ユーザー情報 ---------- */
+.mypage-profile-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+  padding: 1.5rem;
+  background-color: #FFFFFF;
+  border: var(--wk-border);
+  border-radius: 18px;
+  box-shadow: var(--wk-shadow);
+}
+
+.mypage-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background-color: var(--wk-yellow);
+  border: var(--wk-border);
+  border-radius: 50%;
+  font-size: 2rem;
+}
+
+.mypage-user-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mypage-nickname {
+  margin-bottom: 0.25rem;
+  font-family: var(--wk-font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* 長いメールアドレスは折り返す */
+.mypage-email {
+  margin-bottom: 0;
+  color: var(--wk-text-sub);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 作った料理の記録 ---------- */
+.mypage-heading {
+  margin-bottom: 1.5rem;
+  font-family: var(--wk-font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+/* タイトルは2行で切る */
+.mypage-recipe-title {
+  display: -webkit-box;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.mypage-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.1rem;
+}
+
+.mypage-star-filled,
+.mypage-star-empty {
+  -webkit-text-stroke: 1px var(--wk-navy);
+}
+
+.mypage-star-filled {
+  color: var(--wk-yellow);
+}
+
+.mypage-star-empty {
+  color: #E5E7EB;
+}
+
+.mypage-date {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  color: var(--wk-text-sub);
+  font-size: 0.875rem;
+}
+
+/* ボタンはカードの下端にそろえる */
+.mypage-card-actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.mypage-card-actions .wk-btn {
+  flex: 1 1 0;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* ---------- 記録が1件もないとき ---------- */
+.mypage-empty-card {
+  padding: 3rem 1.5rem;
+  background-color: #FFFFFF;
+  border: var(--wk-border);
+  border-radius: 18px;
+  box-shadow: var(--wk-shadow);
+  text-align: center;
+}
+
+.mypage-empty-title {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.mypage-empty-text {
+  margin-bottom: 1.5rem;
+  color: var(--wk-text-sub);
+  font-size: 0.95rem;
+}
+
+/* ---------- スマホ ---------- */
+@media (max-width: 575.98px) {
+  .mypage-profile-card {
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+  }
+
+  .mypage-avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
+  }
+
+  .mypage-nickname {
+    font-size: 1.2rem;
+  }
+
+  /* 編集ボタンは下の段に幅いっぱいで置く */
+  .mypage-edit-btn {
+    width: 100%;
+  }
+
+  .mypage-heading {
+    font-size: 1.4rem;
+  }
+}
+
+/* ==========================================================
    auth.css : 新規登録・ログインページ専用
    ========================================================== */
 
