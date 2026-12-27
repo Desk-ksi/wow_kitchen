@@ -6,8 +6,8 @@ FactoryBot.define do
     # association :user をすることで、userに紐付いたcooking_recordを作ってくれる
     association :user
     recipe_id { 1 }
-    recipe_title { "test" }
+    recipe_title { "記録したレシピ" }
     recipe_image { "https://test.com" }
-    score { 5 }
+    score { 3 }
   end
 end
