@@ -11,7 +11,7 @@ RSpec.describe "MyPages", type: :system do
         expect(page).to have_content("テスト")
       end
 
-      it "ユーザーのメールアドレスが表示されているか" do 
+      it "ユーザーのメールアドレスが表示されているか" do
         expect(page).to have_content("test@example.com")
       end
 
